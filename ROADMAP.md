@@ -7,17 +7,16 @@ diagram, and you simplify it with legal moves while real knot invariants judge y
 
 ## Handoff
 
-Day 1 built the sandbox: draw a loop, flip crossings, live determinant.
-Next, teach it the simplest legal move. A crossing whose two passes are neighbours in
-`Knot.events(...)` (cyclically, with nothing between them) is a removable kink
-(Reidemeister I). Detect those, highlight them, and add a "remove kink" action that
-deletes the crossing's loop from the diagram, keeping the determinant unchanged.
-Add a test that removing a kink never changes `Knot.determinant`.
+Day 2 added kink detection and removal (Reidemeister I) in `knot.js`.
+Next: Reidemeister II, where two strands lie one over the other across two adjacent
+crossings (same strand over at both). Detect such bigons in `Knot.events(...)`, add a
+"remove bigon" action, and test that the determinant is unchanged. Then a first level
+format: a hand-made tangled unknot and a move counter.
 
 ## Backlog
 
 - Alexander or Jones polynomial, to tell a figure-eight from a cinquefoil.
-- Reidemeister II and III detection and moves.
+- Reidemeister III detection and moves (after II).
 - A level format and a few hand-made tangles of the unknot to simplify.
 - Render the knot in 3D with tube shading, and a relax-the-rope physics pass.
 - Better crossing rendering where strands meet at shallow angles.

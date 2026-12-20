@@ -17,7 +17,21 @@
 </head>
 <body>
 <h1>daily-drift</h1>
-<p class="sub">One commit a day, no plan. 1 day so far. <a href="https://github.com/j-cardell/daily-drift">Source</a></p>
+<p class="sub">One commit a day, no plan. 2 days so far. <a href="https://github.com/j-cardell/daily-drift">Source</a></p>
+<article>
+<time datetime="2026-12-20">2026-12-20</time>
+<h2>Day 2: Day 2: Remove kinks (Reidemeister I)</h2>
+<p>Gordian now knows its first legal move. A crossing whose two passes sit next to each other along the curve, with no other crossing between them, is a removable kink.</p>
+<ul>
+<li><code>Knot.findKinks(crossings)</code> lists kinks; <code>Knot.removeKink(pts, crossings, id)</code> cuts the</li>
+</ul>
+<p>loop out and returns the smaller diagram, keeping the over/under choice of every surviving crossing.</p>
+<ul>
+<li>The UI rings kinks in green, mentions them in the readout, and has a &quot;Remove kink&quot;</li>
+</ul>
+<p>button (disabled when there is none).</p>
+<p><strong>Verified:</strong> <code>node --test tests/knot.test.js</code> passes 11 (3 new): a hand-built curl is a kink and removes to 0 crossings; trefoil and figure-eight have no kinks; a curl spliced into a trefoil and a figure-eight with arbitrary over/under keeps the determinant and crossing count after removal. Headless Chrome (file://): drawn curl read &quot;1 crossing (1 removable kink)&quot;, button enabled; after click &quot;0 crossings&quot;, button disabled; Trefoil button read &quot;3 crossings. Determinant 3&quot;; no console errors. Screenshot of the ring not inspected. <strong>Security:</strong> quick review, no change needed; still no network, storage or eval, text via <code>textContent</code>.</p>
+</article>
 <article>
 <time datetime="2026-12-19">2026-12-19</time>
 <h2>Day 1: Day 1: Gordian, a knot you can draw</h2>

@@ -25,6 +25,10 @@
       piece(c, under, 18, INK, 5, true);
       piece(c, over, 20, INK, 5);
     }
+    for (const id of Knot.findKinks(crossings)) { // ring the removable kinks
+      ctx.strokeStyle = "#2e8b57"; ctx.lineWidth = 3;
+      ctx.beginPath(); ctx.arc(crossings[id].x, crossings[id].y, 17, 0, 7); ctx.stroke();
+    }
   }
 
   // A short stretch of segment `idx` centered on crossing c. Under-strands get a gap.
@@ -50,7 +54,11 @@
   function update() {
     const n = crossings.length;
     if (!closed) readout.textContent = pts.length ? `${pts.length} points. Close the loop to analyze it.` : "Draw a loop to begin.";
-    else readout.textContent = `${n} crossing${n === 1 ? "" : "s"}. Determinant ${Knot.determinant(crossings)}: ${Knot.describe(Knot.determinant(crossings))}.`;
+    else {
+      const k = Knot.findKinks(crossings).length, d = Knot.determinant(crossings);
+      readout.textContent = `${n} crossing${n === 1 ? "" : "s"}${k ? ` (${k} removable kink${k === 1 ? "" : "s"})` : ""}. Determinant ${d}: ${Knot.describe(d)}.`;
+      document.getElementById("kink").disabled = !k;
+    }
     draw();
   }
 
@@ -87,6 +95,10 @@
   const on = (id, fn) => document.getElementById(id).addEventListener("click", fn);
   on("close", closeLoop);
   on("clear", () => { pts = []; crossings = []; closed = false; update(); });
+  on("kink", () => {
+    const r = closed && Knot.removeKink(pts, crossings, Knot.findKinks(crossings)[0]);
+    if (r) { pts = r.pts; crossings = r.crossings; update(); }
+  });
   on("alternate", () => { Knot.alternate(crossings); update(); });
   on("trefoil", () => load(curve((t) => [Math.sin(t) + 2 * Math.sin(2 * t), Math.cos(t) - 2 * Math.cos(2 * t)], 120)));
   on("eight", () => load(curve((t) => [(2 + Math.cos(2 * t)) * Math.cos(3 * t) * 0.9, (2 + Math.cos(2 * t)) * Math.sin(3 * t) * 0.9], 160)));

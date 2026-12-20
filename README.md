@@ -13,6 +13,8 @@ loop is 1, and the number doesn't change however you wiggle the knot).
 
 - Click to place points, click near the red start dot to close the loop.
 - Click a crossing to flip over and under.
+- Green rings mark **kinks** (a crossing whose loop contains no other crossing);
+  **Remove kink** cuts one out. The determinant never changes.
 - **Make alternating** sets over/under/over/under along the curve.
 - **Trefoil** and **Figure-eight** load ready-made examples.
 
@@ -31,7 +33,7 @@ turned on for `/docs`, it is also served at `/app/`.
 node --test tests/knot.test.js
 ```
 
-Needs Node 20 or newer. Tests cover crossing detection, the determinants of the
+Needs Node 20 or newer. Tests cover crossing detection, kink removal, the determinants of the
 trefoil (3), figure-eight (5) and the unknot (1), mirror images, and that changing one
 crossing of a trefoil unties it.
 

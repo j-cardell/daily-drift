@@ -61,3 +61,45 @@ test("each crossing is passed an odd number of events apart (Gauss parity), on r
 test("exact determinant of a small matrix", () => {
   assert.strictEqual(K.det([[2, -1, 0], [-1, 2, -1], [0, -1, 2]]), 4);
 });
+
+// A simple loop with a small curl (one kink) spliced in at segment k, in the local frame of that segment.
+const curl = [[10, 0], [14, 6], [8, 6], [8, -4]];
+function withKink(pts, k) {
+  const a = pts[k], b = pts[(k + 1) % pts.length], d = [b[0] - a[0], b[1] - a[1]];
+  const s = 0.004, at = (x, y) => [a[0] + s * (x * d[0] / 0.15 - y * d[1] / 0.15), a[1] + s * (x * d[1] / 0.15 + y * d[0] / 0.15)];
+  return pts.slice(0, k + 1).concat(curl.map(([x, y]) => at(x, y)), pts.slice(k + 1));
+}
+
+test("a hand-built curl is a kink and removing it leaves no crossings", () => {
+  const pts = [[0, 0], [10, 0], [14, 6], [8, 6], [8, -4], [-10, -10], [-10, 0]];
+  const c = K.findCrossings(pts);
+  assert.deepStrictEqual(K.findKinks(c), [0]);
+  const r = K.removeKink(pts, c, 0);
+  assert.strictEqual(r.crossings.length, 0);
+  assert.strictEqual(K.removeKink(pts, c, 5), null);
+});
+
+test("the alternating trefoil and figure-eight have no kinks", () => {
+  assert.deepStrictEqual(K.findKinks(alternating(trefoil())), []);
+  assert.deepStrictEqual(K.findKinks(alternating(figureEight())), []);
+});
+
+test("removing a kink from a knot keeps the determinant and every other crossing", () => {
+  for (const base of [trefoil(), figureEight()]) {
+    let done = false;
+    const plain = K.findCrossings(base);
+    for (let k = 0; k < base.length; k++) {
+      if (plain.some((c) => [c.i, c.j].some((q) => Math.abs(q - k) < 4 || Math.abs(q - k) > base.length - 4))) continue;
+      const pts = withKink(base, k), c = K.findCrossings(pts);
+      assert.strictEqual(c.length, plain.length + 1, "curl adds exactly one crossing");
+      c.forEach((x, n) => (x.overIsFirst = (n * 7 + k) % 3 !== 0)); // arbitrary over/under pattern
+      const kinks = K.findKinks(c);
+      assert.strictEqual(kinks.length, 1);
+      const r = K.removeKink(pts, c, kinks[0]);
+      assert.strictEqual(r.crossings.length, plain.length);
+      assert.strictEqual(K.determinant(r.crossings), K.determinant(c));
+      done = true; break; // one clean splice point per curve is enough
+    }
+    assert.ok(done, "found a clean place to splice a kink");
+  }
+});

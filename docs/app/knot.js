@@ -50,6 +50,42 @@
     });
   }
 
+  // Crossings that are kinks (Reidemeister I): the curve leaves the crossing and comes
+  // straight back to it, with no other crossing in between. Returns their ids.
+  function findKinks(crossings) {
+    const ev = events(crossings), last = ev.length - 1, kinks = [];
+    crossings.forEach((_, id) => {
+      const a = ev.findIndex((e) => e.id === id), b = ev.findIndex((e, k) => k > a && e.id === id);
+      if (b - a === 1 || (a === 0 && b === last)) kinks.push(id);
+    });
+    return kinks;
+  }
+
+  // Remove kink `id` by cutting out its loop. Returns { pts, crossings } for the smaller
+  // diagram, with every surviving crossing keeping which strand is over, or null if
+  // `id` is not a kink.
+  function removeKink(pts, crossings, id) {
+    if (!findKinks(crossings).includes(id)) return null;
+    const c = crossings[id], ev = events(crossings), a = ev.findIndex((e) => e.id === id);
+    const cp = [c.x, c.y];
+    const innerEmpty = ev[a + 1] && ev[a + 1].id === id; // nothing between the two passes
+    const out = innerEmpty
+      ? pts.slice(0, c.i + 1).concat([cp], pts.slice(c.j + 1))
+      : [cp].concat(pts.slice(c.i + 1, c.j + 1));
+    const next = findCrossings(out);
+    const dir = (q, k) => { const u = q[(k + 1) % q.length], v = q[k]; const d = Math.hypot(u[0] - v[0], u[1] - v[1]);
+      return [(u[0] - v[0]) / d, (u[1] - v[1]) / d]; };
+    crossings.forEach((old, k) => {
+      if (k === id) return;
+      const n = next.find((x) => Math.hypot(x.x - old.x, x.y - old.y) < 1e-6);
+      if (!n) return;
+      const overSeg = old.overIsFirst ? old.i : old.j;
+      const o = dir(pts, overSeg), f = dir(out, n.i);
+      n.overIsFirst = Math.abs(cross(o[0], o[1], f[0], f[1])) < 1e-6; // is the new first strand the old over strand?
+    });
+    return { pts: out, crossings: next };
+  }
+
   // Exact integer determinant (Bareiss); the empty matrix has determinant 1.
   function det(m) {
     const n = m.length, a = m.map((r) => r.slice());
@@ -93,7 +129,7 @@
     return NAMES[det] || `a more complex knot (determinant ${det})`;
   }
 
-  const api = { intersect, findCrossings, events, alternate, det, determinant, describe };
+  const api = { intersect, findCrossings, events, alternate, findKinks, removeKink, det, determinant, describe };
   if (typeof module !== "undefined" && module.exports) module.exports = api;
   else root.Knot = api;
 })(this);

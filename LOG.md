@@ -2,6 +2,27 @@
 
 One entry per day, newest first.
 
+## 2026-12-20: Day 2: Remove kinks (Reidemeister I)
+
+Gordian now knows its first legal move. A crossing whose two passes sit next to each
+other along the curve, with no other crossing between them, is a removable kink.
+
+- `Knot.findKinks(crossings)` lists kinks; `Knot.removeKink(pts, crossings, id)` cuts the
+  loop out and returns the smaller diagram, keeping the over/under choice of every
+  surviving crossing.
+- The UI rings kinks in green, mentions them in the readout, and has a "Remove kink"
+  button (disabled when there is none).
+
+**Verified:** `node --test tests/knot.test.js` passes 11 (3 new): a hand-built curl is a
+kink and removes to 0 crossings; trefoil and figure-eight have no kinks; a curl spliced
+into a trefoil and a figure-eight with arbitrary over/under keeps the determinant and
+crossing count after removal. Headless Chrome (file://): drawn curl read "1 crossing (1
+removable kink)", button enabled; after click "0 crossings", button disabled; Trefoil
+button read "3 crossings. Determinant 3"; no console errors. Screenshot of the ring not
+inspected.
+**Security:** quick review, no change needed; still no network, storage or eval, text via
+`textContent`.
+
 ## 2026-12-19: Day 1: Gordian, a knot you can draw
 
 **The idea:** a sandbox where you draw a loop, flip its crossings, and the app tells
