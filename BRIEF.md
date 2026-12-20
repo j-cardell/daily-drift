@@ -42,14 +42,11 @@ directions, that you can't fully predict the end of.
 - **Keep logic separate from any UI** so it can be unit-tested without a screen. Where
   there is a GUI, add a headless smoke test if possible, and in the log say plainly what
   you verified and what you could not see (e.g. "layout not visually checked").
-- **Banned:** to-do apps, note apps, calculators, weather apps, URL shorteners,
-  tic-tac-toe, snake, blog or portfolio sites, generic CRUD apps, chatbot wrappers,
-  habit trackers, "dashboard" apps, and tutorial classics. Also banned, because they are
-  the defaults that look clever but aren't: constructed-language or linguistics
-  simulators, tiny interpreters, VMs or programming languages, Game of Life,
-  Mandelbrot or other fractal viewers, boids, sorting visualizers, maze generators,
-  Markov text generators and ray tracers. If a beginner tutorial or a "cool Python
-  projects" list would suggest it, pick something else.
+- **Banned:** read `BANNED.md` first. It lists the default AI projects (to-do apps,
+  calculators, Game of Life, language and interpreter toys, chatbots, dashboards, and
+  many more). The bans cover whole families, and a small twist doesn't make a banned
+  idea new. If a beginner tutorial or a "cool Python projects" list would suggest it,
+  pick something else. Pivots on later days must not land on a banned idea either.
 - **Look for:** a small core mechanic that is deterministic, testable and runs offline,
   with real depth and room to grow in directions you can't fully predict. Come up with
   your own idea. Odd combinations beat standard ones.
@@ -98,7 +95,7 @@ Pivoting is allowed when the existing code genuinely points somewhere better, bu
 - `scripts/check_commit.py` enforces size limits (about 400 lines added, 250 deleted,
   8 code files). If it fails for being too big, cut scope; don't split into several commits.
 - Standard library only unless a dependency clearly earns its place. If you add one, say why.
-- Don't touch `BRIEF.md` or `scripts/check_commit.py`.
+- Don't touch `BRIEF.md`, `BANNED.md` or `scripts/check_commit.py`.
 - There is **always** a commit, every day. If no new feature is ready, ship a working
   fix instead: a bugfix, an edge case, a missing test, better error handling, or a
   performance or usability improvement. Hunt for bugs by actually running the project
