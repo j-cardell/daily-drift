@@ -54,8 +54,9 @@ def main():
               "Make a bigger working change; typo and comment edits don't count.")
         return 1
 
-    # Ceiling: one day's work stays small enough to review in a few minutes.
-    stat = git("diff", "--cached", "--numstat").splitlines()
+    # Ceiling: one day's code change stays small enough to review in a few minutes.
+    # Only code files count; docs, log and the generated changelog don't eat the budget.
+    stat = git("diff", "--cached", "--numstat", "--", *code_files).splitlines()
     total_added = total_deleted = 0
     for row in stat:
         a, d, _ = row.split("\t", 2)
