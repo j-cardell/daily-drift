@@ -29,34 +29,34 @@ The owner wants something genuinely interesting to watch grow, not the default t
 an AI builds. Reach for something with a surprising core idea that can evolve in many
 directions, that you can't fully predict the end of.
 
-- **It must be an application with a graphical interface** that a person opens and
-  interacts with: windows, a canvas, controls, live visuals. Not a command-line tool,
-  library, script or terminal program. Day 1 must already open a real GUI with
-  something interactive in it, even if the first version is small.
-- **You choose the GUI technology.** Pick whatever fits the idea, e.g. a desktop window
-  (`tkinter`, which ships with Python), a local web app (a small Python server bound to
-  `127.0.0.1` only, with an HTML/JS page), or a static page that runs in the browser.
-  If it's a web page that should be public, put it under `docs/app/` so GitHub Pages
-  serves it next to the changelog. No installs beyond Python's standard library
-  unless a dependency clearly earns its place.
-- **Keep logic separate from UI** so the logic can be unit-tested without a screen.
-  Add a headless smoke test for the GUI layer where possible (for a server: start it
-  and fetch the page; for tkinter: construct the window if a display is available,
-  otherwise skip with a clear message). In the log, say plainly what you verified and
-  what you could not see (for example, "layout not visually checked").
-- **Banned:** CLI-only or library-only projects, to-do apps, note apps, calculators, weather apps, URL shorteners, tic-tac-toe,
-  snake, blog or portfolio sites, generic CRUD apps, chatbot wrappers, habit trackers,
-  "dashboard" apps, and anything that is a tutorial classic. If it appears in a
-  beginner tutorial, pick something else.
+- **Make it cool and innovative.** Aim for something a person would say "huh, that's
+  neat" about: a genuinely new idea or a surprising combination of ideas, not a
+  well-known thing rebuilt. Before choosing, ask: does this already exist as a
+  well-known tool, demo or tutorial? If yes, find the twist that makes it new, or pick
+  something else. The log must state in one sentence what is new about it.
+- **Something you can see and use beats terminal output.** A graphical interface is
+  encouraged (a desktop window with `tkinter`, a local web app bound to `127.0.0.1`
+  only, or a static page under `docs/app/` that GitHub Pages can serve), but it is not
+  required. A non-GUI project is fine if its output is compelling in itself. A bare
+  library or a script that just prints text is not.
+- **Keep logic separate from any UI** so it can be unit-tested without a screen. Where
+  there is a GUI, add a headless smoke test if possible, and in the log say plainly what
+  you verified and what you could not see (e.g. "layout not visually checked").
+- **Banned:** to-do apps, note apps, calculators, weather apps, URL shorteners,
+  tic-tac-toe, snake, blog or portfolio sites, generic CRUD apps, chatbot wrappers,
+  habit trackers, "dashboard" apps, and tutorial classics. Also banned, because they are
+  the defaults that look clever but aren't: constructed-language or linguistics
+  simulators, tiny interpreters, VMs or programming languages, Game of Life,
+  Mandelbrot or other fractal viewers, boids, sorting visualizers, maze generators,
+  Markov text generators and ray tracers. If a beginner tutorial or a "cool Python
+  projects" list would suggest it, pick something else.
 - **Look for:** a small core mechanic that is deterministic, testable and runs offline,
-  with real depth: things like a tiny language or VM, procedural generation, a
-  simulation, a puzzle generator and solver, a strange data structure or codec, a
-  generative art or music engine. These are only examples of the flavor. Don't just
-  pick one; come up with your own, and prefer an odd combination over a standard one.
+  with real depth and room to grow in directions you can't fully predict. Come up with
+  your own idea. Odd combinations beat standard ones.
 - **Test it:** would someone want to read the changelog a month from now to see what
   happened? Can you name three different directions it could grow? If not, pick again.
-- The log entry for day 1 must name the idea, say why it's interesting, and list those
-  three directions.
+- The log entry for day 1 must name the idea, say what is new about it, why it's
+  interesting, and list those three directions.
 
 ## Direction, handoff and pivots
 
