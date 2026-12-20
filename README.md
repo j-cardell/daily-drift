@@ -1,8 +1,41 @@
 # daily-drift
 
 An experiment in unplanned growth: one Claude-made commit per day, no end goal.
+The project is **Gordian**, a knot sandbox that is slowly becoming a puzzle game.
 
-The project hasn't started yet. Day 1 will pick something cool and new, and from then on this README describes what exists at that moment.
+## What it does
+
+Draw a closed loop on a canvas. Gordian finds every place the loop crosses itself,
+lets you click a crossing to flip which strand passes over, and tells you what kind of
+knot you made, live. It does this by computing the knot's **determinant** from the
+diagram (a classic invariant: a trefoil is 3, a figure-eight is 5, an unknotted
+loop is 1, and the number doesn't change however you wiggle the knot).
+
+- Click to place points, click near the red start dot to close the loop.
+- Click a crossing to flip over and under.
+- **Make alternating** sets over/under/over/under along the curve.
+- **Trefoil** and **Figure-eight** load ready-made examples.
+
+The determinant doesn't identify every knot: different knots can share a number, and
+a few non-trivial knots have determinant 1, so "unknot" really means "unknot, or a
+knot that hides as one". Stronger invariants are on the roadmap.
+
+## Run it
+
+Open `docs/app/index.html` in any browser. Nothing to install. Once GitHub Pages is
+turned on for `/docs`, it is also served at `/app/`.
+
+## Test it
+
+```
+node --test tests/knot.test.js
+```
+
+Needs Node 20 or newer. Tests cover crossing detection, the determinants of the
+trefoil (3), figure-eight (5) and the unknot (1), mirror images, and that changing one
+crossing of a trefoil unties it.
+
+## About the experiment
 
 - Daily instructions: [BRIEF.md](BRIEF.md)
 - What changed each day: [LOG.md](LOG.md) (also as a [web page](docs/index.html))

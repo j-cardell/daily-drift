@@ -1,0 +1,94 @@
+// Gordian: the canvas interface. All knot logic lives in knot.js.
+(function () {
+  "use strict";
+  const canvas = document.getElementById("board");
+  const ctx = canvas.getContext("2d");
+  const readout = document.getElementById("readout");
+  const MAX_POINTS = 300, INK = "#1b1b1f", PAPER = "#f4efe6";
+  let pts = [], closed = false, crossings = [];
+
+  function draw() {
+    ctx.fillStyle = PAPER;
+    ctx.fillRect(0, 0, canvas.width, canvas.height);
+    ctx.lineCap = "round"; ctx.lineJoin = "round"; ctx.strokeStyle = INK; ctx.lineWidth = 5;
+    ctx.beginPath();
+    pts.forEach((p, k) => (k ? ctx.lineTo(p[0], p[1]) : ctx.moveTo(p[0], p[1])));
+    if (closed) ctx.closePath();
+    ctx.stroke();
+    if (!closed && pts.length) {
+      ctx.fillStyle = "#c0392b";
+      ctx.beginPath(); ctx.arc(pts[0][0], pts[0][1], 7, 0, 7); ctx.fill();
+    }
+    for (const c of crossings) {
+      const under = c.overIsFirst ? c.j : c.i, over = c.overIsFirst ? c.i : c.j;
+      piece(c, under, 12, PAPER, 11);
+      piece(c, under, 18, INK, 5, true);
+      piece(c, over, 20, INK, 5);
+    }
+  }
+
+  // A short stretch of segment `idx` centered on crossing c. Under-strands get a gap.
+  function piece(c, idx, half, color, width, ends) {
+    const a = pts[idx], b = pts[(idx + 1) % pts.length];
+    const len = Math.hypot(b[0] - a[0], b[1] - a[1]), ux = (b[0] - a[0]) / len, uy = (b[1] - a[1]) / len;
+    ctx.strokeStyle = color; ctx.lineWidth = width;
+    if (ends) { // redraw only the two tips outside the gap so the strand looks cut
+      for (const s of [-1, 1]) {
+        ctx.beginPath();
+        ctx.moveTo(c.x + s * 12 * ux, c.y + s * 12 * uy);
+        ctx.lineTo(c.x + s * half * ux, c.y + s * half * uy);
+        ctx.stroke();
+      }
+      return;
+    }
+    ctx.beginPath();
+    ctx.moveTo(c.x - half * ux, c.y - half * uy);
+    ctx.lineTo(c.x + half * ux, c.y + half * uy);
+    ctx.stroke();
+  }
+
+  function update() {
+    const n = crossings.length;
+    if (!closed) readout.textContent = pts.length ? `${pts.length} points. Close the loop to analyze it.` : "Draw a loop to begin.";
+    else readout.textContent = `${n} crossing${n === 1 ? "" : "s"}. Determinant ${Knot.determinant(crossings)}: ${Knot.describe(Knot.determinant(crossings))}.`;
+    draw();
+  }
+
+  function closeLoop() {
+    if (closed || pts.length < 3) return;
+    closed = true;
+    crossings = Knot.findCrossings(pts);
+    update();
+  }
+
+  function load(points) {
+    pts = points; closed = false; closeLoop();
+    Knot.alternate(crossings); update();
+  }
+
+  function curve(f, n) {
+    return Array.from({ length: n }, (_, k) => {
+      const [x, y] = f((2 * Math.PI * k) / n);
+      return [canvas.width / 2 + x * 70, canvas.height / 2 + y * 70];
+    });
+  }
+
+  canvas.addEventListener("click", (event) => {
+    const box = canvas.getBoundingClientRect();
+    const x = ((event.clientX - box.left) * canvas.width) / box.width;
+    const y = ((event.clientY - box.top) * canvas.height) / box.height;
+    if (closed) {
+      const hit = crossings.find((c) => Math.hypot(c.x - x, c.y - y) < 14);
+      if (hit) { hit.overIsFirst = !hit.overIsFirst; update(); }
+    } else if (pts.length >= 3 && Math.hypot(pts[0][0] - x, pts[0][1] - y) < 14) closeLoop();
+    else if (pts.length < MAX_POINTS) { pts.push([x, y]); update(); }
+  });
+
+  const on = (id, fn) => document.getElementById(id).addEventListener("click", fn);
+  on("close", closeLoop);
+  on("clear", () => { pts = []; crossings = []; closed = false; update(); });
+  on("alternate", () => { Knot.alternate(crossings); update(); });
+  on("trefoil", () => load(curve((t) => [Math.sin(t) + 2 * Math.sin(2 * t), Math.cos(t) - 2 * Math.cos(2 * t)], 120)));
+  on("eight", () => load(curve((t) => [(2 + Math.cos(2 * t)) * Math.cos(3 * t) * 0.9, (2 + Math.cos(2 * t)) * Math.sin(3 * t) * 0.9], 160)));
+  update();
+})();

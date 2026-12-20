@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'">
+<title>Gordian</title>
+<link rel="stylesheet" href="app.css">
+</head>
+<body>
+<h1>Gordian</h1>
+<p class="hint">Click to draw a loop, then click near the start to close it. Click a crossing to flip which strand is on top.</p>
+<canvas id="board" width="720" height="480"></canvas>
+<div class="bar">
+  <button id="close">Close loop</button>
+  <button id="alternate">Make alternating</button>
+  <button id="trefoil">Trefoil</button>
+  <button id="eight">Figure-eight</button>
+  <button id="clear">Clear</button>
+</div>
+<p id="readout" aria-live="polite">Draw a loop to begin.</p>
+<script src="knot.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
