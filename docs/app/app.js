@@ -29,6 +29,11 @@
       ctx.strokeStyle = "#2e8b57"; ctx.lineWidth = 3;
       ctx.beginPath(); ctx.arc(crossings[id].x, crossings[id].y, 17, 0, 7); ctx.stroke();
     }
+    for (const [a, b] of Knot.findBigons(crossings)) // ring both crossings of each removable bigon
+      for (const c of [crossings[a], crossings[b]]) {
+        ctx.strokeStyle = "#2f6fb5"; ctx.lineWidth = 3;
+        ctx.beginPath(); ctx.arc(c.x, c.y, 17, 0, 7); ctx.stroke();
+      }
   }
 
   // A short stretch of segment `idx` centered on crossing c. Under-strands get a gap.
@@ -57,7 +62,10 @@
     else {
       const k = Knot.findKinks(crossings).length, d = Knot.determinant(crossings);
       readout.textContent = `${n} crossing${n === 1 ? "" : "s"}${k ? ` (${k} removable kink${k === 1 ? "" : "s"})` : ""}. Determinant ${d}: ${Knot.describe(d)}.`;
+      const g = Knot.findBigons(crossings).length;
+      if (g) readout.textContent += ` ${g} removable bigon${g === 1 ? "" : "s"}.`;
       document.getElementById("kink").disabled = !k;
+      document.getElementById("bigon").disabled = !g;
     }
     draw();
   }
@@ -97,6 +105,11 @@
   on("clear", () => { pts = []; crossings = []; closed = false; update(); });
   on("kink", () => {
     const r = closed && Knot.removeKink(pts, crossings, Knot.findKinks(crossings)[0]);
+    if (r) { pts = r.pts; crossings = r.crossings; update(); }
+  });
+  on("bigon", () => {
+    const [pair] = closed ? Knot.findBigons(crossings) : [];
+    const r = pair && Knot.removeBigon(pts, crossings, pair[0], pair[1]);
     if (r) { pts = r.pts; crossings = r.crossings; update(); }
   });
   on("alternate", () => { Knot.alternate(crossings); update(); });

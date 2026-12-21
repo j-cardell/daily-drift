@@ -2,6 +2,26 @@
 
 One entry per day, newest first.
 
+## 2026-12-21: Day 3: Remove bigons (Reidemeister II)
+
+Gordian's second legal move. Two crossings that are neighbours along both strands, with
+the same strand over at both, form a bigon, and the strands can be slid apart.
+
+- `Knot.findBigons(crossings)` lists the pairs; `Knot.removeBigon(pts, crossings, a, b)`
+  replaces each strand's stretch between the crossings with one point nudged to opposite
+  sides, then matches surviving crossings by event order so each keeps its over strand.
+  Returns null if the pair is not a bigon or the result is inconsistent.
+- The UI rings bigon crossings in blue, adds a "Remove bigon" button, and mentions bigons
+  in the readout.
+
+**Verified:** `node --test tests/knot.test.js` passes 14 (3 new): a finger pushed across an
+edge is one bigon and removes to 0 crossings; an alternating pair is not a bigon and
+returns null; fingers pushed across a trefoil strand (over at both) remove back to 3
+crossings with determinant 3. Headless Chrome (file://): drew a finger loop, readout
+"2 crossings (2 removable kinks) ... 1 removable bigon", button enabled; after click
+"0 crossings", no console errors. Ring appearance not inspected.
+**Security:** quick review, no change needed; still no network, storage or eval.
+
 ## 2026-12-20: Day 2: Remove kinks (Reidemeister I)
 
 Gordian now knows its first legal move. A crossing whose two passes sit next to each

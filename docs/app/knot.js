@@ -86,6 +86,61 @@
     return { pts: out, crossings: next };
   }
 
+  // Bigons (Reidemeister II): two crossings that are neighbours along both strands, with the
+  // same strand over at both. Returns pairs of crossing ids.
+  function findBigons(crossings) {
+    const ev = events(crossings), L = ev.length, pairs = [];
+    const at = (id, over) => ev.findIndex((e) => e.id === id && e.over === over);
+    const adj = (x, y) => (x - y + L) % L === 1 || (y - x + L) % L === 1;
+    for (let a = 0; a < crossings.length; a++)
+      for (let b = a + 1; b < crossings.length; b++)
+        if (adj(at(a, true), at(b, true)) && adj(at(a, false), at(b, false))) pairs.push([a, b]);
+    return pairs;
+  }
+
+  // Pull the two strands of bigon (a, b) apart. Each strand's stretch between the crossings is
+  // replaced by one point, nudged to opposite sides, so the strands no longer touch. Returns
+  // { pts, crossings } with every other crossing keeping its over strand, or null.
+  function removeBigon(pts, crossings, a, b) {
+    if (!findBigons(crossings).some(([x, y]) => (x === a && y === b) || (x === b && y === a))) return null;
+    const ev = events(crossings), L = ev.length, m = pts.length, A = crossings[a], B = crossings[b];
+    const d = [B.x - A.x, B.y - A.y], len = Math.hypot(d[0], d[1]);
+    if (len < 1e-9) return null;
+    const n = [-d[1] / len, d[0] / len];
+    const spans = [true, false].map((over) => {
+      let x = ev.findIndex((e) => e.id === a && e.over === over), y = ev.findIndex((e) => e.id === b && e.over === over);
+      if ((x + 1) % L !== y) [x, y] = [y, x]; // y now follows x along the curve
+      const p = ev[x].pos, q = ev[y].pos < p ? ev[y].pos + m : ev[y].pos;
+      let h = 0; // signed height of the stretch's farthest vertex from the chord AB
+      for (let k = Math.floor(p) + 1; k <= Math.floor(q); k++) {
+        const v = pts[k % m], hv = cross(d[0], d[1], v[0] - A.x, v[1] - A.y) / len;
+        if (Math.abs(hv) > Math.abs(h)) h = hv;
+      }
+      return { p, q, h };
+    });
+    if (spans[0].h === spans[1].h) return null;
+    const ins = new Map(), del = new Set(), delta = Math.min(3, len / 4);
+    spans.forEach((s, k) => { // the higher stretch ends up below, so the strands trade places
+      const sgn = s.h > spans[1 - k].h ? -1 : 1;
+      ins.set(Math.floor(s.p), [(A.x + B.x) / 2 + sgn * delta * n[0], (A.y + B.y) / 2 + sgn * delta * n[1]]);
+      for (let v = Math.floor(s.p) + 1; v <= Math.floor(s.q); v++) del.add(v % m);
+    });
+    if (ins.size < 2 || [...ins.keys()].some((k) => del.has(k))) return null;
+    const out = [];
+    pts.forEach((pt, k) => { if (!del.has(k)) out.push(pt); if (ins.has(k)) out.push(ins.get(k)); });
+    if (out.length < 3) return null;
+    const next = findCrossings(out), kept = ev.filter((e) => e.id !== a && e.id !== b), nev = events(next);
+    if (next.length !== crossings.length - 2 || nev.length !== kept.length) return null;
+    const map = new Map();
+    for (let k = 0; k < kept.length; k++) { // events keep their order, so match them one to one
+      if (map.has(kept[k].id) && map.get(kept[k].id) !== nev[k].id) return null;
+      map.set(kept[k].id, nev[k].id);
+      const c = next[nev[k].id];
+      if (nev[k].pos === c.i + c.t) c.overIsFirst = kept[k].over;
+    }
+    return { pts: out, crossings: next };
+  }
+
   // Exact integer determinant (Bareiss); the empty matrix has determinant 1.
   function det(m) {
     const n = m.length, a = m.map((r) => r.slice());
@@ -129,7 +184,7 @@
     return NAMES[det] || `a more complex knot (determinant ${det})`;
   }
 
-  const api = { intersect, findCrossings, events, alternate, findKinks, removeKink, det, determinant, describe };
+  const api = { intersect, findCrossings, events, alternate, findKinks, removeKink, findBigons, removeBigon, det, determinant, describe };
   if (typeof module !== "undefined" && module.exports) module.exports = api;
   else root.Knot = api;
 })(this);

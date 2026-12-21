@@ -17,7 +17,21 @@
 </head>
 <body>
 <h1>daily-drift</h1>
-<p class="sub">One commit a day, no plan. 2 days so far. <a href="https://github.com/j-cardell/daily-drift">Source</a></p>
+<p class="sub">One commit a day, no plan. 3 days so far. <a href="https://github.com/j-cardell/daily-drift">Source</a></p>
+<article>
+<time datetime="2026-12-21">2026-12-21</time>
+<h2>Day 3: Day 3: Remove bigons (Reidemeister II)</h2>
+<p>Gordian&#x27;s second legal move. Two crossings that are neighbours along both strands, with the same strand over at both, form a bigon, and the strands can be slid apart.</p>
+<ul>
+<li><code>Knot.findBigons(crossings)</code> lists the pairs; <code>Knot.removeBigon(pts, crossings, a, b)</code></li>
+</ul>
+<p>replaces each strand&#x27;s stretch between the crossings with one point nudged to opposite sides, then matches surviving crossings by event order so each keeps its over strand. Returns null if the pair is not a bigon or the result is inconsistent.</p>
+<ul>
+<li>The UI rings bigon crossings in blue, adds a &quot;Remove bigon&quot; button, and mentions bigons</li>
+</ul>
+<p>in the readout.</p>
+<p><strong>Verified:</strong> <code>node --test tests/knot.test.js</code> passes 14 (3 new): a finger pushed across an edge is one bigon and removes to 0 crossings; an alternating pair is not a bigon and returns null; fingers pushed across a trefoil strand (over at both) remove back to 3 crossings with determinant 3. Headless Chrome (file://): drew a finger loop, readout &quot;2 crossings (2 removable kinks) ... 1 removable bigon&quot;, button enabled; after click &quot;0 crossings&quot;, no console errors. Ring appearance not inspected. <strong>Security:</strong> quick review, no change needed; still no network, storage or eval.</p>
+</article>
 <article>
 <time datetime="2026-12-20">2026-12-20</time>
 <h2>Day 2: Day 2: Remove kinks (Reidemeister I)</h2>

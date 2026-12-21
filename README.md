@@ -15,6 +15,9 @@ loop is 1, and the number doesn't change however you wiggle the knot).
 - Click a crossing to flip over and under.
 - Green rings mark **kinks** (a crossing whose loop contains no other crossing);
   **Remove kink** cuts one out. The determinant never changes.
+- Blue rings mark a **bigon**: two crossings next to each other along both strands, with
+  the same strand on top at both. **Remove bigon** pulls the strands apart (Reidemeister II).
+  The determinant never changes.
 - **Make alternating** sets over/under/over/under along the curve.
 - **Trefoil** and **Figure-eight** load ready-made examples.
 
@@ -33,7 +36,7 @@ turned on for `/docs`, it is also served at `/app/`.
 node --test tests/knot.test.js
 ```
 
-Needs Node 20 or newer. Tests cover crossing detection, kink removal, the determinants of the
+Needs Node 20 or newer. Tests cover crossing detection, kink and bigon removal, the determinants of the
 trefoil (3), figure-eight (5) and the unknot (1), mirror images, and that changing one
 crossing of a trefoil unties it.
 

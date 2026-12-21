@@ -103,3 +103,48 @@ test("removing a kink from a knot keeps the determinant and every other crossing
     assert.ok(done, "found a clean place to splice a kink");
   }
 });
+
+// A square loop whose top edge has a finger pushed down across the bottom edge: two crossings.
+const fingerLoop = () => [[0, 0], [100, 0], [100, 100], [60, 100], [60, -20], [40, -20], [40, 100], [0, 100]];
+
+test("a finger across a strand makes a bigon that removes cleanly", () => {
+  const pts = fingerLoop(), c = K.findCrossings(pts);
+  assert.strictEqual(c.length, 2);
+  c.forEach((x) => (x.overIsFirst = true)); // the bottom edge is over at both
+  assert.strictEqual(K.findBigons(c).length, 1);
+  const r = K.removeBigon(pts, c, 0, 1);
+  assert.strictEqual(r.crossings.length, 0);
+  assert.strictEqual(K.determinant(r.crossings), 1);
+});
+
+test("a bigon with over/under alternating is not removable", () => {
+  const c = K.findCrossings(fingerLoop());
+  c[0].overIsFirst = true; c[1].overIsFirst = false;
+  assert.deepStrictEqual(K.findBigons(c), []);
+  assert.strictEqual(K.removeBigon(fingerLoop(), c, 0, 1), null);
+});
+
+test("pushing a finger across a trefoil strand and removing it keeps determinant and crossings", () => {
+  const base = trefoil(), want = K.determinant(alternating(base));
+  let done = 0;
+  for (let k = 0; k < base.length; k += 7) for (let j = 3; j < base.length - 3; j += 11) for (const flip of [1, -1]) {
+    const P = base[k], T = [(base[j][0] + base[j + 1][0]) / 2, (base[j][1] + base[j + 1][1]) / 2];
+    const len = Math.hypot(T[0] - P[0], T[1] - P[1]);
+    if (len < 0.5) continue;
+    const u = [(T[0] - P[0]) / len, (T[1] - P[1]) / len], w = [-u[1] * 0.02 * flip, u[0] * 0.02 * flip];
+    const E = [T[0] + 0.1 * u[0], T[1] + 0.1 * u[1]];
+    const pts = base.slice(0, k).concat([[P[0] + w[0], P[1] + w[1]], [E[0] + w[0], E[1] + w[1]], [E[0] - w[0], E[1] - w[1]], [P[0] - w[0], P[1] - w[1]]], base.slice(k + 1));
+    const c = alternating(pts);
+    if (c.length !== 5) continue;
+    c.forEach((x) => { const f = [k, k + 1, k + 2].includes(x.i) ? x.i : x.j; if ([k, k + 1, k + 2].includes(f)) x.overIsFirst = f === x.i; });
+    const g = K.findBigons(c);
+    if (g.length !== 1) continue;
+    const r = K.removeBigon(pts, c, g[0][0], g[0][1]);
+    if (!r) continue;
+    assert.strictEqual(r.crossings.length, 3);
+    assert.strictEqual(K.determinant(r.crossings), K.determinant(c));
+    assert.strictEqual(K.determinant(r.crossings), want);
+    done++;
+  }
+  assert.ok(done > 0, "exercised at least one finger move");
+});
