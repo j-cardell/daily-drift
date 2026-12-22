@@ -2,6 +2,26 @@
 
 One entry per day, newest first.
 
+## 2026-12-22: Day 4: First puzzle levels
+
+Gordian is now a game. A "Next level" button loads one of three hand-made tangled unknots,
+the readout counts your moves (each kink or bigon removal), and says "Solved in N moves!"
+when no crossings are left.
+
+- New `docs/app/levels.js` (pure, testable): `Levels.build(i)` gives a level's points and
+  crossings, `Levels.solved(crossings)` is the win test, `withCurl` splices a curl into a loop.
+  Levels: a single curl, a finger across a strand, and both together.
+- Sandbox actions (Clear, Trefoil, Figure-eight) leave level mode and reset the counter.
+
+**Verified:** `node --test tests/*.test.js` passes 18 (4 new): every level starts tangled, fits
+the 720x480 board, has determinant 1, and a greedy kink/bigon solver reaches 0 crossings; the
+last level needs more moves than the first. Headless Chrome (file://): level 1 read "1 crossing
+(1 removable kink)", Remove kink gave "Moves: 1. Solved in 1 move!"; level 2 solved with Remove
+bigon; level 3 took 3 moves; Trefoil returned to "3 crossings. Determinant 3: a trefoil"; no
+console errors. Level shapes were not inspected by eye.
+**Security:** quick review, no change needed; no network, storage or eval, CSP still blocks
+third-party scripts, text set via `textContent`.
+
 ## 2026-12-21: Day 3: Remove bigons (Reidemeister II)
 
 Gordian's second legal move. Two crossings that are neighbours along both strands, with

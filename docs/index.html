@@ -17,7 +17,20 @@
 </head>
 <body>
 <h1>daily-drift</h1>
-<p class="sub">One commit a day, no plan. 3 days so far. <a href="https://github.com/j-cardell/daily-drift">Source</a></p>
+<p class="sub">One commit a day, no plan. 4 days so far. <a href="https://github.com/j-cardell/daily-drift">Source</a></p>
+<article>
+<time datetime="2026-12-22">2026-12-22</time>
+<h2>Day 4: Day 4: First puzzle levels</h2>
+<p>Gordian is now a game. A &quot;Next level&quot; button loads one of three hand-made tangled unknots, the readout counts your moves (each kink or bigon removal), and says &quot;Solved in N moves!&quot; when no crossings are left.</p>
+<ul>
+<li>New <code>docs/app/levels.js</code> (pure, testable): <code>Levels.build(i)</code> gives a level&#x27;s points and</li>
+</ul>
+<p>crossings, <code>Levels.solved(crossings)</code> is the win test, <code>withCurl</code> splices a curl into a loop. Levels: a single curl, a finger across a strand, and both together.</p>
+<ul>
+<li>Sandbox actions (Clear, Trefoil, Figure-eight) leave level mode and reset the counter.</li>
+</ul>
+<p><strong>Verified:</strong> <code>node --test tests/*.test.js</code> passes 18 (4 new): every level starts tangled, fits the 720x480 board, has determinant 1, and a greedy kink/bigon solver reaches 0 crossings; the last level needs more moves than the first. Headless Chrome (file://): level 1 read &quot;1 crossing (1 removable kink)&quot;, Remove kink gave &quot;Moves: 1. Solved in 1 move!&quot;; level 2 solved with Remove bigon; level 3 took 3 moves; Trefoil returned to &quot;3 crossings. Determinant 3: a trefoil&quot;; no console errors. Level shapes were not inspected by eye. <strong>Security:</strong> quick review, no change needed; no network, storage or eval, CSP still blocks third-party scripts, text set via <code>textContent</code>.</p>
+</article>
 <article>
 <time datetime="2026-12-21">2026-12-21</time>
 <h2>Day 3: Day 3: Remove bigons (Reidemeister II)</h2>

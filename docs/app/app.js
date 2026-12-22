@@ -6,6 +6,7 @@
   const readout = document.getElementById("readout");
   const MAX_POINTS = 300, INK = "#1b1b1f", PAPER = "#f4efe6";
   let pts = [], closed = false, crossings = [];
+  let level = -1, moves = 0; // level -1 is the free sandbox
 
   function draw() {
     ctx.fillStyle = PAPER;
@@ -64,6 +65,10 @@
       readout.textContent = `${n} crossing${n === 1 ? "" : "s"}${k ? ` (${k} removable kink${k === 1 ? "" : "s"})` : ""}. Determinant ${d}: ${Knot.describe(d)}.`;
       const g = Knot.findBigons(crossings).length;
       if (g) readout.textContent += ` ${g} removable bigon${g === 1 ? "" : "s"}.`;
+      if (level >= 0) {
+        const head = `Level ${level + 1}/${Levels.count}, ${Levels.build(level).name}. Moves: ${moves}. `;
+        readout.textContent = head + (Levels.solved(crossings) ? `Solved in ${moves} move${moves === 1 ? "" : "s"}! Press Next level.` : readout.textContent);
+      }
       document.getElementById("kink").disabled = !k;
       document.getElementById("bigon").disabled = !g;
     }
@@ -78,6 +83,7 @@
   }
 
   function load(points) {
+    level = -1; moves = 0;
     pts = points; closed = false; closeLoop();
     Knot.alternate(crossings); update();
   }
@@ -102,15 +108,20 @@
 
   const on = (id, fn) => document.getElementById(id).addEventListener("click", fn);
   on("close", closeLoop);
-  on("clear", () => { pts = []; crossings = []; closed = false; update(); });
+  on("clear", () => { level = -1; moves = 0; pts = []; crossings = []; closed = false; update(); });
   on("kink", () => {
     const r = closed && Knot.removeKink(pts, crossings, Knot.findKinks(crossings)[0]);
-    if (r) { pts = r.pts; crossings = r.crossings; update(); }
+    if (r) { pts = r.pts; crossings = r.crossings; moves++; update(); }
   });
   on("bigon", () => {
     const [pair] = closed ? Knot.findBigons(crossings) : [];
     const r = pair && Knot.removeBigon(pts, crossings, pair[0], pair[1]);
-    if (r) { pts = r.pts; crossings = r.crossings; update(); }
+    if (r) { pts = r.pts; crossings = r.crossings; moves++; update(); }
+  });
+  on("level", () => {
+    level = (level + 1) % Levels.count; moves = 0;
+    const lv = Levels.build(level);
+    pts = lv.pts; crossings = lv.crossings; closed = true; update();
   });
   on("alternate", () => { Knot.alternate(crossings); update(); });
   on("trefoil", () => load(curve((t) => [Math.sin(t) + 2 * Math.sin(2 * t), Math.cos(t) - 2 * Math.cos(2 * t)], 120)));

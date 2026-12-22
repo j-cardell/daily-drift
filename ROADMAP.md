@@ -7,11 +7,11 @@ diagram, and you simplify it with legal moves while real knot invariants judge y
 
 ## Handoff
 
-Day 3 added bigon detection and removal (Reidemeister II) in `knot.js`.
-Next: a first level format, since both removal moves exist: a hand-made tangled unknot
-(built from fingers and curls), a move counter, and a "solved" message at 0 crossings.
-Also consider the inverse moves (add a kink, push a finger) so players can tangle too.
-Removal currently picks the first bigon only; let the player click which one.
+Day 4 added three levels, a move counter and a solved message (`levels.js`).
+Next: let the player click which kink or bigon to remove (today it is always the first),
+then harder levels that need a bigon removed before a kink appears, and a nonzero goal
+(e.g. reduce a trefoil-with-curls to 3 crossings). Consider the inverse moves so a player
+can tangle a loop and share it. Levels have not been viewed by eye; check the drawing.
 
 ## Backlog
 
@@ -19,6 +19,7 @@ Removal currently picks the first bigon only; let the player click which one.
 - Reidemeister III detection and moves.
 - Inverse moves: add a kink, push a finger across a strand.
 - Click a ring to choose which kink or bigon to remove.
+- Level progress saved per browser, and a par move count per level.
 - Render the knot in 3D with tube shading, and a relax-the-rope physics pass.
 - Better crossing rendering where strands meet at shallow angles.
 - Touch and pen input for drawing.

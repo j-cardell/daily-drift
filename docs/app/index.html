@@ -12,6 +12,7 @@
 <p class="hint">Click to draw a loop, then click near the start to close it. Click a crossing to flip which strand is on top.</p>
 <canvas id="board" width="720" height="480"></canvas>
 <div class="bar">
+  <button id="level">Next level</button>
   <button id="close">Close loop</button>
   <button id="alternate">Make alternating</button>
   <button id="kink" disabled>Remove kink</button>
@@ -22,6 +23,7 @@
 </div>
 <p id="readout" aria-live="polite">Draw a loop to begin.</p>
 <script src="knot.js"></script>
+<script src="levels.js"></script>
 <script src="app.js"></script>
 </body>
 </html>
