@@ -101,7 +101,10 @@
     const y = ((event.clientY - box.top) * canvas.height) / box.height;
     if (closed) {
       const hit = crossings.find((c) => Math.hypot(c.x - x, c.y - y) < 14);
-      if (hit) { hit.overIsFirst = !hit.overIsFirst; update(); }
+      if (hit && event.shiftKey) { // shift-click a ringed crossing: remove that kink or bigon
+        const r = Knot.removeAt(pts, crossings, crossings.indexOf(hit));
+        if (r) { pts = r.pts; crossings = r.crossings; moves++; update(); }
+      } else if (hit) { hit.overIsFirst = !hit.overIsFirst; update(); }
     } else if (pts.length >= 3 && Math.hypot(pts[0][0] - x, pts[0][1] - y) < 14) closeLoop();
     else if (pts.length < MAX_POINTS) { pts.push([x, y]); update(); }
   });

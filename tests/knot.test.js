@@ -148,3 +148,21 @@ test("pushing a finger across a trefoil strand and removing it keeps determinant
   }
   assert.ok(done > 0, "exercised at least one finger move");
 });
+
+test("removeAt removes the chosen kink or bigon and rejects other crossings", () => {
+  const pts = trefoil();
+  const c = alternating(pts);
+  assert.strictEqual(K.removeAt(pts, c, 0), null); // no move at a trefoil crossing
+  assert.strictEqual(K.removeAt(pts, c, -1), null);
+  assert.strictEqual(K.removeAt(pts, c, 99), null);
+  assert.strictEqual(K.removeAt(pts, c, "0"), null);
+  const lv = require("../docs/app/levels.js").build(2); // a level with a kink and a bigon
+  const kinks = K.findKinks(lv.crossings);
+  const r = K.removeAt(lv.pts, lv.crossings, kinks[kinks.length - 1]);
+  assert.ok(r && r.crossings.length === lv.crossings.length - 1);
+  const [a] = K.findBigons(lv.crossings)[0] || [];
+  if (a !== undefined) {
+    const b = K.removeAt(lv.pts, lv.crossings, a);
+    assert.ok(b && b.crossings.length < lv.crossings.length);
+  }
+});

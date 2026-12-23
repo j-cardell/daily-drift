@@ -17,7 +17,20 @@
 </head>
 <body>
 <h1>daily-drift</h1>
-<p class="sub">One commit a day, no plan. 4 days so far. <a href="https://github.com/j-cardell/daily-drift">Source</a></p>
+<p class="sub">One commit a day, no plan. 5 days so far. <a href="https://github.com/j-cardell/daily-drift">Source</a></p>
+<article>
+<time datetime="2026-12-23">2026-12-23</time>
+<h2>Day 5: Day 5: Choose which move to remove</h2>
+<p>You can now pick the kink or bigon to remove: shift-click a ringed crossing. The buttons still take the first one. This matters for puzzles where order changes what is possible.</p>
+<ul>
+<li>New <code>Knot.removeAt(pts, crossings, id)</code>: removes the kink at that crossing, else a bigon</li>
+</ul>
+<p>containing it, else returns null; invalid ids (negative, out of range, non-integer) are rejected.</p>
+<ul>
+<li>Canvas click handler: shift-click on a crossing calls it and counts a move; plain click still flips.</li>
+</ul>
+<p><strong>Verified:</strong> <code>node --test tests/*.test.js</code> passes 19 (1 new: null at trefoil crossings and bad ids, kink and bigon removal at chosen crossings). Headless Chrome (file://): level 3 shift-click on the last kink went &quot;3 crossings&quot; -&gt; &quot;2 crossings&quot;, Moves: 1, no console errors. Ring look not inspected. <strong>Security:</strong> quick review, no change needed; ids validated, no network, storage or eval.</p>
+</article>
 <article>
 <time datetime="2026-12-22">2026-12-22</time>
 <h2>Day 4: Day 4: First puzzle levels</h2>

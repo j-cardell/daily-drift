@@ -184,7 +184,16 @@
     return NAMES[det] || `a more complex knot (determinant ${det})`;
   }
 
-  const api = { intersect, findCrossings, events, alternate, findKinks, removeKink, findBigons, removeBigon, det, determinant, describe };
+  // Remove whichever legal move involves crossing `id`: a kink at it, else a bigon containing it.
+  function removeAt(pts, crossings, id) {
+    if (!Number.isInteger(id) || id < 0 || id >= crossings.length) return null;
+    const kink = removeKink(pts, crossings, id);
+    if (kink) return kink;
+    const pair = findBigons(crossings).find(([a, b]) => a === id || b === id);
+    return pair ? removeBigon(pts, crossings, pair[0], pair[1]) : null;
+  }
+
+  const api = { removeAt, intersect, findCrossings, events, alternate, findKinks, removeKink, findBigons, removeBigon, det, determinant, describe };
   if (typeof module !== "undefined" && module.exports) module.exports = api;
   else root.Knot = api;
 })(this);

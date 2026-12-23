@@ -2,6 +2,20 @@
 
 One entry per day, newest first.
 
+## 2026-12-23: Day 5: Choose which move to remove
+
+You can now pick the kink or bigon to remove: shift-click a ringed crossing. The buttons
+still take the first one. This matters for puzzles where order changes what is possible.
+
+- New `Knot.removeAt(pts, crossings, id)`: removes the kink at that crossing, else a bigon
+  containing it, else returns null; invalid ids (negative, out of range, non-integer) are rejected.
+- Canvas click handler: shift-click on a crossing calls it and counts a move; plain click still flips.
+
+**Verified:** `node --test tests/*.test.js` passes 19 (1 new: null at trefoil crossings and bad ids,
+kink and bigon removal at chosen crossings). Headless Chrome (file://): level 3 shift-click on the
+last kink went "3 crossings" -> "2 crossings", Moves: 1, no console errors. Ring look not inspected.
+**Security:** quick review, no change needed; ids validated, no network, storage or eval.
+
 ## 2026-12-22: Day 4: First puzzle levels
 
 Gordian is now a game. A "Next level" button loads one of three hand-made tangled unknots,

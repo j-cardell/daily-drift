@@ -18,6 +18,8 @@ loop is 1, and the number doesn't change however you wiggle the knot).
 - Blue rings mark a **bigon**: two crossings next to each other along both strands, with
   the same strand on top at both. **Remove bigon** pulls the strands apart (Reidemeister II).
   The determinant never changes.
+- **Shift-click** a ringed crossing to remove that particular kink or bigon (the buttons
+  always take the first one).
 - **Next level** loads a hand-made tangled unknot (three so far). Untangle it with
   kink and bigon removals; the readout counts your moves and says when it is solved.
 - **Make alternating** sets over/under/over/under along the curve.
@@ -38,7 +40,7 @@ turned on for `/docs`, it is also served at `/app/`.
 node --test tests/*.test.js
 ```
 
-Needs Node 20 or newer. Tests cover that every level is a solvable unknot, plus crossing detection, kink and bigon removal, the determinants of the
+Needs Node 20 or newer. Tests (19) cover choosing a move by crossing, that every level is a solvable unknot, plus crossing detection, kink and bigon removal, the determinants of the
 trefoil (3), figure-eight (5) and the unknot (1), mirror images, and that changing one
 crossing of a trefoil unties it.
 
