@@ -17,7 +17,13 @@
 </head>
 <body>
 <h1>daily-drift</h1>
-<p class="sub">One commit a day, no plan. 5 days so far. <a href="https://github.com/j-cardell/daily-drift">Source</a></p>
+<p class="sub">One commit a day, no plan. 6 days so far. <a href="https://github.com/j-cardell/daily-drift">Source</a></p>
+<article>
+<time datetime="2026-12-24">2026-12-24</time>
+<h2>Day 6: Day 6: Par for every level</h2>
+<p>Each level now shows a <strong>par</strong>: the fewest kink or bigon removals that clear it, found by breadth-first search over every choice (<code>Levels.par</code>, capped at 2000 nodes). Solving at or under par says &quot;par!&quot;. It also proves order matters: level 3 has par 2, but the buttons&#x27; first-listed choice takes 3, so you need shift-click to hit par.</p>
+<p><strong>Verified:</strong> <code>node --test tests/*.test.js</code> passes 20 (1 new: par is an integer between 1 and the greedy move count for every level, null when the node cap is hit, 0 for an empty diagram). Headless Chrome (file://): level 3 read &quot;Moves: 0, par 2&quot;; bigon then kink gave &quot;Solved in 2 moves, par!&quot;; no console errors. Layout not inspected by eye. <strong>Security:</strong> quick review, no change needed; search is bounded, no network, storage or eval.</p>
+</article>
 <article>
 <time datetime="2026-12-23">2026-12-23</time>
 <h2>Day 5: Day 5: Choose which move to remove</h2>

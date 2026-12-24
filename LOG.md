@@ -2,6 +2,19 @@
 
 One entry per day, newest first.
 
+## 2026-12-24: Day 6: Par for every level
+
+Each level now shows a **par**: the fewest kink or bigon removals that clear it, found by
+breadth-first search over every choice (`Levels.par`, capped at 2000 nodes). Solving at or
+under par says "par!". It also proves order matters: level 3 has par 2, but the buttons'
+first-listed choice takes 3, so you need shift-click to hit par.
+
+**Verified:** `node --test tests/*.test.js` passes 20 (1 new: par is an integer between 1 and the
+greedy move count for every level, null when the node cap is hit, 0 for an empty diagram).
+Headless Chrome (file://): level 3 read "Moves: 0, par 2"; bigon then kink gave "Solved in 2
+moves, par!"; no console errors. Layout not inspected by eye.
+**Security:** quick review, no change needed; search is bounded, no network, storage or eval.
+
 ## 2026-12-23: Day 5: Choose which move to remove
 
 You can now pick the kink or bigon to remove: shift-click a ringed crossing. The buttons

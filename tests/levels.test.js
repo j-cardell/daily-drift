@@ -41,3 +41,13 @@ test("every level can be solved with kink and bigon removals", () => {
 test("the last level takes more moves than the first", () => {
   assert.ok(solve(L.build(L.count - 1)).moves > solve(L.build(0)).moves);
 });
+
+test("par is the true minimum: at most the greedy solver's moves, at least 1, and null when capped", () => {
+  for (let i = 0; i < L.count; i++) {
+    const lv = L.build(i), p = L.par(lv.pts, lv.crossings);
+    assert.ok(Number.isInteger(p) && p >= 1 && p <= solve(lv).moves, `level ${i} par ${p}`);
+  }
+  const lv = L.build(2);
+  assert.strictEqual(L.par(lv.pts, lv.crossings, 1), null);
+  assert.strictEqual(L.par([], []), 0);
+});

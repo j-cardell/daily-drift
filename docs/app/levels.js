@@ -33,7 +33,25 @@
 
   const solved = (crossings) => crossings.length === 0;
 
-  const api = { count: LEVELS.length, build, solved, withCurl };
+  // Fewest kink/bigon removals that clear the diagram (breadth-first over every choice), or
+  // null if none is found within the search caps. Used as the level's "par".
+  function par(pts, crossings, maxNodes = 2000) {
+    let layer = [{ pts, crossings }], seen = 0;
+    for (let moves = 0; layer.length && moves <= 20; moves++) {
+      if (layer.some((s) => solved(s.crossings))) return moves;
+      const next = [];
+      for (const s of layer)
+        for (let id = 0; id < s.crossings.length; id++) {
+          if (++seen > maxNodes) return null;
+          const r = K.removeAt(s.pts, s.crossings, id);
+          if (r) next.push(r);
+        }
+      layer = next;
+    }
+    return null;
+  }
+
+  const api = { count: LEVELS.length, build, solved, withCurl, par };
   if (typeof module !== "undefined" && module.exports) module.exports = api;
   else root.Levels = api;
 })(this);
