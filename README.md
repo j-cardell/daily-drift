@@ -20,7 +20,7 @@ loop is 1, and the number doesn't change however you wiggle the knot).
   The determinant never changes.
 - **Shift-click** a ringed crossing to remove that particular kink or bigon (the buttons
   always take the first one).
-- **Next level** loads a hand-made tangled unknot (three so far). Untangle it with
+- **Next level** loads a hand-made tangle (four so far; the fourth is a real trefoil with a curl, and the goal is to get down to its 3 crossings without unknotting it, which is impossible). Untangle it with
   kink and bigon removals; the readout counts your moves against the level's **par** (the
   fewest removals possible, found by search) and says when it is solved. Order can matter:
   on level 3 the first-listed removals take 3 moves, but shift-clicking the right one takes 2.

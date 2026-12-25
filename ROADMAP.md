@@ -7,10 +7,10 @@ diagram, and you simplify it with legal moves while real knot invariants judge y
 
 ## Handoff
 
-Day 6 added `Levels.par` (BFS minimum moves) and shows par in the readout; level 3 proves
-order matters (par 2, naive 3). Next: levels with a nonzero goal (e.g. reduce a
-trefoil-with-curls to 3 crossings; par needs a "target crossings" notion), or a pick-mode toggle
-for touch users who cannot shift-click. Level shapes have still not been viewed by eye.
+Day 7 added level goals (`goal` = target crossing count) and level 4, a trefoil with a curl
+(par 1, easy). Next: a harder real-knot level (trefoil with a bigon or two curls that must be
+removed in a particular order), or a pick-mode toggle for touch users. Level shapes have still
+not been viewed by eye.
 
 ## Backlog
 

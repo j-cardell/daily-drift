@@ -2,6 +2,20 @@
 
 One entry per day, newest first.
 
+## 2026-12-25: Day 7: A level with a real knot
+
+Levels now have a **goal** crossing count instead of always zero. Level 4, "Trefoil with a
+curl", is a trefoil with one extra curl; it is solved when 3 crossings remain, since a
+trefoil cannot be untied by these moves. Par search and the readout use the goal, and
+`withCurl` takes a size so the curl does not cross the trefoil's other strands.
+
+**Verified:** `node --test tests/*.test.js` passes 21 (1 new: level 4 has goal 3, 4 crossings,
+par 1, and determinant 3 after the curl is removed; two tests updated for goals). Headless Chrome
+(file://): Next level x4 read "Level 4/4, Trefoil with a curl. Moves: 0, par 1. 4 crossings
+(1 removable kink). Determinant 3: a trefoil"; Remove kink gave "Solved in 1 move, par!"; no console
+errors. Layout not inspected by eye.
+**Security:** quick review, no change needed; no network, storage or eval.
+
 ## 2026-12-24: Day 6: Par for every level
 
 Each level now shows a **par**: the fewest kink or bigon removals that clear it, found by
