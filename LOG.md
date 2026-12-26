@@ -2,6 +2,18 @@
 
 One entry per day, newest first.
 
+## 2026-12-26: Day 8: Trefoil with two curls
+
+Level 5, "Trefoil with two curls", is a trefoil with a curl on each of two sides. It starts at
+5 crossings with two removable kinks, par 2, goal 3: both curls must go while the knot stays.
+The trefoil level test now picks level 4 by index instead of "the last level".
+
+**Verified:** `node --test tests/*.test.js` passes 22 (1 new: level 5 has 5 crossings, 2 kinks, par 2,
+determinant 3 after solving). Headless Chrome (file://): Next level x5 read "Level 5/5, Trefoil with two
+curls. Moves: 0, par 2. 5 crossings (2 removable kinks). Determinant 3: a trefoil"; two Remove kink
+clicks gave "Solved in 2 moves, par!"; no console errors. Screenshot of the solved board shows a clean trefoil.
+**Security:** quick review, no change needed; no network, storage or eval.
+
 ## 2026-12-25: Day 7: A level with a real knot
 
 Levels now have a **goal** crossing count instead of always zero. Level 4, "Trefoil with a

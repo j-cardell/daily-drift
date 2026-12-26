@@ -28,6 +28,8 @@
     { name: "Curl and finger", make: () => withCurl(finger(), 7) },
     // A real knot: only the extra curls can go. `goal` is the crossing count that counts as solved.
     { name: "Trefoil with a curl", make: () => withCurl(trefoil(), 5, 0.5), goal: 3, alt: true },
+    // Two curls on opposite sides of a trefoil: both must go, the knot must stay.
+    { name: "Trefoil with two curls", make: () => withCurl(withCurl(trefoil(), 5, 0.5), 38, 0.5), goal: 3, alt: true },
   ];
 
   // Level `index` as { name, pts, crossings } on a 720x480 board, or null if out of range.

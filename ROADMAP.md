@@ -7,10 +7,10 @@ diagram, and you simplify it with legal moves while real knot invariants judge y
 
 ## Handoff
 
-Day 7 added level goals (`goal` = target crossing count) and level 4, a trefoil with a curl
-(par 1, easy). Next: a harder real-knot level (trefoil with a bigon or two curls that must be
-removed in a particular order), or a pick-mode toggle for touch users. Level shapes have still
-not been viewed by eye.
+Day 8 added level 5, a trefoil with two curls (par 2). Both curl levels only need kink removals, so
+next try a level where a bigon or Reidemeister III matters (a finger across a trefoil strand), or a
+pick-mode toggle for touch users. Level 5 layout was seen in a screenshot only after solving; the
+tangled start of levels 1-4 has still not been viewed by eye.
 
 ## Backlog
 

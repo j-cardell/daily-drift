@@ -53,11 +53,20 @@ test("par is the true minimum: at most the greedy solver's moves, at least 1, an
 });
 
 test("the trefoil level keeps its knot: par is 1, and removing the curl leaves 3 crossings", () => {
-  const lv = L.build(L.count - 1);
+  const lv = L.build(3);
   assert.strictEqual(lv.goal, 3);
   assert.strictEqual(lv.crossings.length, 4);
   assert.strictEqual(L.par(lv.pts, lv.crossings, 2000, lv.goal), 1);
   const r = K.removeKink(lv.pts, lv.crossings, K.findKinks(lv.crossings)[0]);
   assert.ok(L.solved(r.crossings, lv.goal) && !L.solved(r.crossings));
   assert.strictEqual(K.determinant(r.crossings), 3);
+});
+
+test("the two-curl trefoil level has 5 crossings, two kinks, par 2, and keeps determinant 3", () => {
+  const lv = L.build(4);
+  assert.strictEqual(lv.name, "Trefoil with two curls");
+  assert.strictEqual(lv.crossings.length, 5);
+  assert.strictEqual(K.findKinks(lv.crossings).length, 2);
+  assert.strictEqual(L.par(lv.pts, lv.crossings, 2000, lv.goal), 2);
+  assert.strictEqual(K.determinant(solve(lv).crossings), 3);
 });
