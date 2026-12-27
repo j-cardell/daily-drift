@@ -17,7 +17,13 @@
 </head>
 <body>
 <h1>daily-drift</h1>
-<p class="sub">One commit a day, no plan. 8 days so far. <a href="https://github.com/j-cardell/daily-drift">Source</a></p>
+<p class="sub">One commit a day, no plan. 9 days so far. <a href="https://github.com/j-cardell/daily-drift">Source</a></p>
+<article>
+<time datetime="2026-12-27">2026-12-27</time>
+<h2>Day 9: Day 9: Pick mode for touch screens</h2>
+<p>Choosing which kink or bigon to remove needed shift-click, which touch screens do not have. A new <strong>Pick mode</strong> toggle button makes a plain click on a ringed crossing remove that move; with it off, clicks still flip crossings and shift-click still removes.</p>
+<p><strong>Verified:</strong> <code>node --test tests/*.test.js</code> passes 22 (no logic changed). Headless Chrome (file://), level 3: toggle read &quot;Pick mode: on&quot; with aria-pressed true; a plain click on a ringed crossing took &quot;Moves: 0&quot; to &quot;Moves: 1, 1 crossing (1 removable kink)&quot;; toggle back read &quot;Pick mode: off&quot;; no console errors. The new button&#x27;s layout was not inspected by eye. <strong>Security:</strong> quick review, no change needed; no network, storage or eval, text via <code>textContent</code>.</p>
+</article>
 <article>
 <time datetime="2026-12-26">2026-12-26</time>
 <h2>Day 8: Day 8: Trefoil with two curls</h2>

@@ -19,7 +19,7 @@ loop is 1, and the number doesn't change however you wiggle the knot).
   the same strand on top at both. **Remove bigon** pulls the strands apart (Reidemeister II).
   The determinant never changes.
 - **Shift-click** a ringed crossing to remove that particular kink or bigon (the buttons
-  always take the first one).
+  always take the first one). On a touch screen, turn on **Pick mode** and a plain tap does the same.
 - **Next level** loads a hand-made tangle (five so far; the last two are a real trefoil with one or two curls, and the goal is to get down to its 3 crossings, since it cannot be unknotted). Untangle it with
   kink and bigon removals; the readout counts your moves against the level's **par** (the
   fewest removals possible, found by search) and says when it is solved. Order can matter:

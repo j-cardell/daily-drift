@@ -6,6 +6,7 @@
   const readout = document.getElementById("readout");
   const MAX_POINTS = 300, INK = "#1b1b1f", PAPER = "#f4efe6";
   let pts = [], closed = false, crossings = [];
+  let pickMode = false; // when on, a plain click removes the ringed kink or bigon (for touch screens)
   let level = -1, moves = 0, par = 0, goal = 0; // level -1 is the free sandbox
 
   function draw() {
@@ -101,9 +102,9 @@
     const y = ((event.clientY - box.top) * canvas.height) / box.height;
     if (closed) {
       const hit = crossings.find((c) => Math.hypot(c.x - x, c.y - y) < 14);
-      if (hit && event.shiftKey) { // shift-click a ringed crossing: remove that kink or bigon
-        const r = Knot.removeAt(pts, crossings, crossings.indexOf(hit));
-        if (r) { pts = r.pts; crossings = r.crossings; moves++; update(); }
+      const r = hit && (event.shiftKey || pickMode) ? Knot.removeAt(pts, crossings, crossings.indexOf(hit)) : null;
+      if (r) { // shift-click (or pick mode) on a ringed crossing: remove that kink or bigon
+        pts = r.pts; crossings = r.crossings; moves++; update();
       } else if (hit) { hit.overIsFirst = !hit.overIsFirst; update(); }
     } else if (pts.length >= 3 && Math.hypot(pts[0][0] - x, pts[0][1] - y) < 14) closeLoop();
     else if (pts.length < MAX_POINTS) { pts.push([x, y]); update(); }
@@ -125,6 +126,11 @@
     level = (level + 1) % Levels.count; moves = 0;
     const lv = Levels.build(level);
     pts = lv.pts; crossings = lv.crossings; closed = true; goal = lv.goal; par = Levels.par(pts, crossings, 2000, goal); update();
+  });
+  on("pick", () => {
+    pickMode = !pickMode;
+    const b = document.getElementById("pick");
+    b.setAttribute("aria-pressed", String(pickMode)); b.textContent = pickMode ? "Pick mode: on" : "Pick mode: off";
   });
   on("alternate", () => { Knot.alternate(crossings); update(); });
   on("trefoil", () => load(curve((t) => [Math.sin(t) + 2 * Math.sin(2 * t), Math.cos(t) - 2 * Math.cos(2 * t)], 120)));

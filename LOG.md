@@ -2,6 +2,18 @@
 
 One entry per day, newest first.
 
+## 2026-12-27: Day 9: Pick mode for touch screens
+
+Choosing which kink or bigon to remove needed shift-click, which touch screens do not have. A new
+**Pick mode** toggle button makes a plain click on a ringed crossing remove that move; with it off,
+clicks still flip crossings and shift-click still removes.
+
+**Verified:** `node --test tests/*.test.js` passes 22 (no logic changed). Headless Chrome (file://),
+level 3: toggle read "Pick mode: on" with aria-pressed true; a plain click on a ringed crossing took
+"Moves: 0" to "Moves: 1, 1 crossing (1 removable kink)"; toggle back read "Pick mode: off"; no console
+errors. The new button's layout was not inspected by eye.
+**Security:** quick review, no change needed; no network, storage or eval, text via `textContent`.
+
 ## 2026-12-26: Day 8: Trefoil with two curls
 
 Level 5, "Trefoil with two curls", is a trefoil with a curl on each of two sides. It starts at
