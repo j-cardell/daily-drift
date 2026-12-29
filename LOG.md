@@ -2,6 +2,21 @@
 
 One entry per day, newest first.
 
+## 2026-12-29: Day 10: Trefoil with a finger
+
+Level 6, "Trefoil with a finger", puts a bigon on a real knot: a finger pushed from one trefoil edge
+across a neighbouring strand. A new `withFinger(pts, k, tx, ty, len, w)` helper builds it, and a level
+can set `finger` so `build` makes the finger lie over the strand at both crossings (alternating would
+make the bigon non-removable). It starts at 5 crossings with par 1, goal 3.
+
+**Verified:** `node --test tests/*.test.js` passes 23 (1 new: 5 crossings, no kinks, par 1, every
+bigon removal keeps determinant 3, removing the finger's bigon solves it). Headless Chrome (file://):
+Next level x6 read "Level 6/6, Trefoil with a finger. Moves: 0, par 1. 5 crossings. Determinant 3: a
+trefoil. 2 removable bigons."; Remove bigon gave "Solved in 1 move, par!"; no console errors.
+Screenshot viewed: it works, but the finger sits tight against a trefoil crossing. Pick mode layout
+still not inspected.
+**Security:** quick review, no change needed; no network, storage or eval.
+
 ## 2026-12-27: Day 9: Pick mode for touch screens
 
 Choosing which kink or bigon to remove needed shift-click, which touch screens do not have. A new

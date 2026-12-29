@@ -17,7 +17,13 @@
 </head>
 <body>
 <h1>daily-drift</h1>
-<p class="sub">One commit a day, no plan. 9 days so far. <a href="https://github.com/j-cardell/daily-drift">Source</a></p>
+<p class="sub">One commit a day, no plan. 10 days so far. <a href="https://github.com/j-cardell/daily-drift">Source</a></p>
+<article>
+<time datetime="2026-12-29">2026-12-29</time>
+<h2>Day 10: Day 10: Trefoil with a finger</h2>
+<p>Level 6, &quot;Trefoil with a finger&quot;, puts a bigon on a real knot: a finger pushed from one trefoil edge across a neighbouring strand. A new <code>withFinger(pts, k, tx, ty, len, w)</code> helper builds it, and a level can set <code>finger</code> so <code>build</code> makes the finger lie over the strand at both crossings (alternating would make the bigon non-removable). It starts at 5 crossings with par 1, goal 3.</p>
+<p><strong>Verified:</strong> <code>node --test tests/*.test.js</code> passes 23 (1 new: 5 crossings, no kinks, par 1, every bigon removal keeps determinant 3, removing the finger&#x27;s bigon solves it). Headless Chrome (file://): Next level x6 read &quot;Level 6/6, Trefoil with a finger. Moves: 0, par 1. 5 crossings. Determinant 3: a trefoil. 2 removable bigons.&quot;; Remove bigon gave &quot;Solved in 1 move, par!&quot;; no console errors. Screenshot viewed: it works, but the finger sits tight against a trefoil crossing. Pick mode layout still not inspected. <strong>Security:</strong> quick review, no change needed; no network, storage or eval.</p>
+</article>
 <article>
 <time datetime="2026-12-27">2026-12-27</time>
 <h2>Day 9: Day 9: Pick mode for touch screens</h2>

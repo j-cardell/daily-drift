@@ -11,6 +11,16 @@
     return pts.slice(0, k + 1).concat([at(10, 0), at(14, 6), at(8, 6), at(8, -4)], pts.slice(k + 1));
   }
 
+  // Push a finger out of edge k toward point (tx, ty): `len` long, `w` half-wide, base on the edge.
+  // It adds 4 points after vertex k, so the finger is segments k+1 to k+3.
+  function withFinger(pts, k, tx, ty, len, w) {
+    const a = pts[k], b = pts[(k + 1) % pts.length], m = [(a[0] + b[0]) / 2, (a[1] + b[1]) / 2];
+    const dl = Math.hypot(tx - m[0], ty - m[1]), d = [(tx - m[0]) / dl, (ty - m[1]) / dl];
+    const el = Math.hypot(b[0] - a[0], b[1] - a[1]), u = [(b[0] - a[0]) / el, (b[1] - a[1]) / el];
+    const at = (f, s) => [m[0] + d[0] * f + u[0] * s, m[1] + d[1] * f + u[1] * s];
+    return pts.slice(0, k + 1).concat([at(0, -w), at(len, -w), at(len, w), at(0, w)], pts.slice(k + 1));
+  }
+
   // A square loop whose top edge has a finger pushed down across the bottom edge.
   const finger = () => [[0, 0], [100, 0], [100, 100], [60, 100], [60, -20], [40, -20], [40, 100], [0, 100]];
   const circle = () => Array.from({ length: 24 }, (_, k) => [50 + 50 * Math.cos(k / 24 * 6.2832), 50 + 50 * Math.sin(k / 24 * 6.2832)]);
@@ -30,6 +40,8 @@
     { name: "Trefoil with a curl", make: () => withCurl(trefoil(), 5, 0.5), goal: 3, alt: true },
     // Two curls on opposite sides of a trefoil: both must go, the knot must stay.
     { name: "Trefoil with two curls", make: () => withCurl(withCurl(trefoil(), 5, 0.5), 38, 0.5), goal: 3, alt: true },
+    // A finger across a trefoil strand: the finger lies over the strand, so it can be pulled back.
+    { name: "Trefoil with a finger", make: () => withFinger(trefoil(), 4, 50, 50, 12, 1.5), goal: 3, alt: true, finger: 4 },
   ];
 
   // Level `index` as { name, pts, crossings } on a 720x480 board, or null if out of range.
@@ -40,6 +52,11 @@
     if (!lv) return null;
     const pts = scale(lv.make()), crossings = K.findCrossings(pts);
     if (lv.alt) K.alternate(crossings);
+    // The finger lies over the strand at both of its crossings (alternating would lock it in place).
+    if (lv.finger !== undefined) {
+      const side = (i) => i > lv.finger && i <= lv.finger + 3;
+      for (const c of crossings) if (side(c.i) || side(c.j)) c.overIsFirst = side(c.i);
+    }
     return { name: lv.name, pts, crossings, goal: lv.goal || 0 };
   }
 
@@ -63,7 +80,7 @@
     return null;
   }
 
-  const api = { count: LEVELS.length, build, solved, withCurl, par };
+  const api = { count: LEVELS.length, build, solved, withCurl, withFinger, par };
   if (typeof module !== "undefined" && module.exports) module.exports = api;
   else root.Levels = api;
 })(this);

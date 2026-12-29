@@ -70,3 +70,19 @@ test("the two-curl trefoil level has 5 crossings, two kinks, par 2, and keeps de
   assert.strictEqual(L.par(lv.pts, lv.crossings, 2000, lv.goal), 2);
   assert.strictEqual(K.determinant(solve(lv).crossings), 3);
 });
+
+test("the finger level adds a bigon on a real knot: 5 crossings, par 1, every bigon removal keeps determinant 3", () => {
+  const lv = L.build(5);
+  assert.strictEqual(lv.name, "Trefoil with a finger");
+  assert.strictEqual(lv.crossings.length, 5);
+  assert.strictEqual(K.findKinks(lv.crossings).length, 0);
+  assert.ok(K.findBigons(lv.crossings).length >= 1);
+  assert.strictEqual(L.par(lv.pts, lv.crossings, 2000, lv.goal), 1);
+  assert.strictEqual(K.determinant(lv.crossings), 3);
+  for (const [a, b] of K.findBigons(lv.crossings)) {
+    const r = K.removeBigon(lv.pts, lv.crossings, a, b);
+    assert.strictEqual(K.determinant(r.crossings), 3, `bigon ${a},${b} keeps the knot`);
+  }
+  const [a, b] = K.findBigons(lv.crossings).find(([x, y]) => x === 1 && y === 2), r = K.removeBigon(lv.pts, lv.crossings, a, b);
+  assert.ok(L.solved(r.crossings, lv.goal));
+});
