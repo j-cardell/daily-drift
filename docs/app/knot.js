@@ -179,9 +179,9 @@
   }
 
   const NAMES = { 1: "the unknot, or a knot that hides as one", 3: "a trefoil", 5: "a figure-eight or cinquefoil",
-    7: "a stevedore, 7_1, or one of its cousins" };
+    7: "a 5_2 or 7_1 knot (determinant 7 fits both)", 9: "a stevedore (6_1), or a 9_1 knot" };
   function describe(det) {
-    return NAMES[det] || `a more complex knot (determinant ${det})`;
+    return Object.prototype.hasOwnProperty.call(NAMES, det) ? NAMES[det] : `a more complex knot (determinant ${det})`;
   }
 
   // Remove whichever legal move involves crossing `id`: a kink at it, else a bigon containing it.

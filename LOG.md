@@ -2,6 +2,17 @@
 
 One entry per day, newest first.
 
+## 2026-12-30: Day 11: Stop mislabelling knots
+
+Bug fix. The readout said determinant 7 was "a stevedore, 7_1", but the stevedore is 6_1 and has
+determinant 9. `describe` now says determinant 7 is a 5_2 or 7_1 knot, determinant 9 is a stevedore
+(6_1) or 9_1, and looks names up with `hasOwnProperty` so odd input cannot hit the prototype.
+
+**Verified:** `node --test tests/*.test.js` passes 24 (1 new: names for 3, 7, 9, an unlisted number
+and the string "constructor"). UI not re-run; only the readout wording changed.
+**Security:** reviewed knot.js and the readout path; text still goes in via `textContent`, no network,
+storage or eval. The name lookup hardening above is the only change.
+
 ## 2026-12-29: Day 10: Trefoil with a finger
 
 Level 6, "Trefoil with a finger", puts a bigon on a real knot: a finger pushed from one trefoil edge

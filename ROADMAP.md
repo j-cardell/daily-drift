@@ -7,11 +7,11 @@ diagram, and you simplify it with legal moves while real knot invariants judge y
 
 ## Handoff
 
-Day 10 added level 6, a trefoil with a finger across one strand (new `withFinger` helper; the finger
-is forced over at both crossings so the bigon is removable; it also gives a second, unplanned bigon
-with a nearby trefoil crossing). Next try Reidemeister III detection and moves, or inverse moves
-(add a kink, push a finger) so the player can build as well as clean. The finger is cramped on screen
-at the shared corner; a longer finger or another edge could look clearer.
+Day 11 was a naming fix in `describe` (determinant 7 is 5_2 or 7_1; 9 is the stevedore 6_1). The
+determinant still cannot tell 5_2 from 7_1 or figure-eight from cinquefoil, so the Alexander
+polynomial is the natural next step (needs a small polynomial determinant over the coloring/Alexander
+matrix). Alternatively, Reidemeister III detection or inverse moves. The finger level is still cramped
+at the shared corner on screen.
 
 ## Backlog
 

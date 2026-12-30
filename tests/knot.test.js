@@ -166,3 +166,12 @@ test("removeAt removes the chosen kink or bigon and rejects other crossings", ()
     assert.ok(b && b.crossings.length < lv.crossings.length);
   }
 });
+
+test("describe names knots by determinant without mislabelling them", () => {
+  assert.match(K.describe(3), /trefoil/);
+  assert.match(K.describe(7), /5_2/);
+  assert.doesNotMatch(K.describe(7), /stevedore/); // the stevedore is 6_1, determinant 9
+  assert.match(K.describe(9), /stevedore \(6_1\)/);
+  assert.match(K.describe(15), /determinant 15/);
+  assert.match(K.describe("constructor"), /determinant constructor/); // no prototype lookups
+});

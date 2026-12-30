@@ -17,7 +17,13 @@
 </head>
 <body>
 <h1>daily-drift</h1>
-<p class="sub">One commit a day, no plan. 10 days so far. <a href="https://github.com/j-cardell/daily-drift">Source</a></p>
+<p class="sub">One commit a day, no plan. 11 days so far. <a href="https://github.com/j-cardell/daily-drift">Source</a></p>
+<article>
+<time datetime="2026-12-30">2026-12-30</time>
+<h2>Day 11: Day 11: Stop mislabelling knots</h2>
+<p>Bug fix. The readout said determinant 7 was &quot;a stevedore, 7_1&quot;, but the stevedore is 6_1 and has determinant 9. <code>describe</code> now says determinant 7 is a 5_2 or 7_1 knot, determinant 9 is a stevedore (6_1) or 9_1, and looks names up with <code>hasOwnProperty</code> so odd input cannot hit the prototype.</p>
+<p><strong>Verified:</strong> <code>node --test tests/*.test.js</code> passes 24 (1 new: names for 3, 7, 9, an unlisted number and the string &quot;constructor&quot;). UI not re-run; only the readout wording changed. <strong>Security:</strong> reviewed knot.js and the readout path; text still goes in via <code>textContent</code>, no network, storage or eval. The name lookup hardening above is the only change.</p>
+</article>
 <article>
 <time datetime="2026-12-29">2026-12-29</time>
 <h2>Day 10: Day 10: Trefoil with a finger</h2>

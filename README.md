@@ -42,7 +42,7 @@ turned on for `/docs`, it is also served at `/app/`.
 node --test tests/*.test.js
 ```
 
-Needs Node 20 or newer. Tests (23) cover par, choosing a move by crossing, that every level is a solvable unknot, plus crossing detection, kink and bigon removal, the determinants of the
+Needs Node 20 or newer. Tests (24) cover par, choosing a move by crossing, that every level is a solvable unknot, plus crossing detection, kink and bigon removal, the determinants of the
 trefoil (3), figure-eight (5) and the unknot (1), mirror images, and that changing one
 crossing of a trefoil unties it.
 
