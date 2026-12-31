@@ -2,6 +2,23 @@
 
 One entry per day, newest first.
 
+## 2026-12-31: Day 12: Alexander polynomial
+
+The readout now shows the Alexander polynomial next to the determinant, so Gordian can tell a
+figure-eight (-t^2 + 3t - 1) from a cinquefoil (t^4 - t^3 + t^2 - t + 1), and a 5_2 from a 7_1, which
+share determinants 5 and 7. `Knot.alexander(pts, crossings)` builds the Wirtinger-style matrix with
+crossing signs from the geometry, takes its minor's determinant at t = 0..n-1 with BigInt, interpolates
+exactly, and normalizes (no factor of t, value 1 at t = 1). `describe(det, alex)` uses it; a determinant-1
+knot with a non-trivial polynomial is flagged. Skipped above 12 crossings.
+
+**Verified:** `node --test tests/*.test.js` passes 26 (2 new): trefoil [1,-1,1], figure-eight [-1,3,-1],
+mirror trefoil unchanged, and on 150 random 9-point curves with random over/under the polynomial is 1 at
+t=1, |value at t=-1| equals the determinant, and it is unchanged by kink removal. Headless Chrome (file://):
+Trefoil read "Determinant 3, Alexander t^2 - t + 1: a trefoil."; Figure-eight read "Determinant 5, Alexander
+-t^2 + 3t - 1: a figure-eight (4_1)."; no console errors. Layout of the longer line not inspected by eye.
+**Security:** reviewed the new code; pure arithmetic on already-bounded input (300 points, 12-crossing cap),
+text still via `textContent`, no network, storage or eval.
+
 ## 2026-12-30: Day 11: Stop mislabelling knots
 
 Bug fix. The readout said determinant 7 was "a stevedore, 7_1", but the stevedore is 6_1 and has

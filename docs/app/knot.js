@@ -178,9 +178,96 @@
     return Math.abs(det(rows.slice(1).map((r) => r.slice(1))));
   }
 
+  // +1 or -1: which way the under strand crosses the over strand at crossing `c` of curve `pts`.
+  function crossingSign(pts, c) {
+    const m = pts.length, dir = (k) => [pts[(k + 1) % m][0] - pts[k][0], pts[(k + 1) % m][1] - pts[k][1]];
+    const o = dir(c.overIsFirst ? c.i : c.j), u = dir(c.overIsFirst ? c.j : c.i);
+    return cross(o[0], o[1], u[0], u[1]) > 0 ? 1 : -1;
+  }
+
+  // Exact determinant with BigInt entries (Bareiss).
+  function detBig(m) {
+    const n = m.length, a = m.map((r) => r.slice());
+    let sign = 1n, prev = 1n;
+    for (let k = 0; k < n - 1; k++) {
+      if (a[k][k] === 0n) {
+        const s = a.findIndex((r, idx) => idx > k && r[k] !== 0n);
+        if (s < 0) return 0n;
+        [a[k], a[s]] = [a[s], a[k]];
+        sign = -sign;
+      }
+      for (let i = k + 1; i < n; i++)
+        for (let j = k + 1; j < n; j++) a[i][j] = (a[i][j] * a[k][k] - a[i][k] * a[k][j]) / prev;
+      prev = a[k][k];
+    }
+    return n === 0 ? 1n : sign * a[n - 1][n - 1];
+  }
+
+  // Alexander polynomial, as coefficients from t^0 upward, scaled so it equals 1 at t = 1 and
+  // has no factor of t (trefoil: [1, -1, 1]). Each crossing gives (1-t)*over + t*under1 - under2,
+  // with the two unders swapped for the other crossing sign; the polynomial is the determinant of
+  // that matrix with one row and column removed. We take the determinant at t = 0..n-1 and
+  // interpolate (Newton). Returns null for more than MAX_ALEXANDER crossings.
+  const MAX_ALEXANDER = 12;
+  function alexander(pts, crossings) {
+    const n = crossings.length;
+    if (n === 0) return [1];
+    if (n > MAX_ALEXANDER) return null;
+    const info = crossings.map(() => ({}));
+    let arc = n - 1, next = 0;
+    for (const e of events(crossings)) {
+      if (e.over) info[e.id].over = arc;
+      else { info[e.id].a = arc; info[e.id].b = next; arc = next++; }
+    }
+    const at = (x) => {
+      const rows = info.map(({ over, a, b }, id) => {
+        const row = new Array(n).fill(0n), [inn, out] = crossingSign(pts, crossings[id]) > 0 ? [a, b] : [b, a];
+        row[over] += 1n - x; row[inn] += x; row[out] -= 1n;
+        return row;
+      });
+      return detBig(rows.slice(1).map((r) => r.slice(1)));
+    };
+    const v = Array.from({ length: n }, (_, k) => at(BigInt(k)));
+    const diffs = []; // forward differences at 0: Newton form sum d_j * t(t-1)..(t-j+1) / j!
+    for (let cur = v; cur.length; cur = cur.slice(1).map((x, k) => x - cur[k])) diffs.push(cur[0]);
+    const fact = (j) => (j <= 1 ? 1n : BigInt(j) * fact(j - 1)), top = fact(n - 1);
+    const coef = new Array(n).fill(0n);
+    let basis = [1n]; // t(t-1)..(t-j+1)
+    diffs.forEach((d, j) => {
+      basis.forEach((b, k) => { coef[k] += (d * b * top) / fact(j); });
+      const nb = new Array(basis.length + 1).fill(0n);
+      basis.forEach((b, k) => { nb[k + 1] += b; nb[k] -= b * BigInt(j); });
+      basis = nb;
+    });
+    let poly = coef.map((x) => Number(x / top));
+    while (poly.length > 1 && poly[poly.length - 1] === 0) poly.pop();
+    while (poly.length > 1 && poly[0] === 0) poly.shift();
+    if (poly.reduce((x, y) => x + y, 0) < 0) poly = poly.map((x) => -x);
+    return poly;
+  }
+
+  // Readable form of a coefficient list: [1, -1, 1] -> "t^2 - t + 1".
+  function formatPoly(poly) {
+    const terms = [];
+    for (let k = poly.length - 1; k >= 0; k--) {
+      const c = poly[k];
+      if (c === 0) continue;
+      const mag = Math.abs(c), body = k === 0 ? `${mag}` : `${mag === 1 ? "" : mag}t${k > 1 ? "^" + k : ""}`;
+      terms.push((terms.length ? (c < 0 ? " - " : " + ") : c < 0 ? "-" : "") + body);
+    }
+    return terms.length ? terms.join("") : "0";
+  }
+
   const NAMES = { 1: "the unknot, or a knot that hides as one", 3: "a trefoil", 5: "a figure-eight or cinquefoil",
     7: "a 5_2 or 7_1 knot (determinant 7 fits both)", 9: "a stevedore (6_1), or a 9_1 knot" };
-  function describe(det) {
+  // With the Alexander polynomial `alex` too, say exactly which small knot it is where that is known.
+  const BY_POLY = { 5: { 3: "a figure-eight (4_1)", 5: "a cinquefoil (5_1)" }, 7: { 3: "a 5_2 knot", 7: "a 7_1 knot" } };
+  function describe(det, alex) {
+    if (Array.isArray(alex)) {
+      if (det === 1 && alex.length > 1) return "a nontrivial knot with determinant 1 (its Alexander polynomial is not 1)";
+      const hit = BY_POLY[det] && BY_POLY[det][alex.length];
+      if (hit) return hit;
+    }
     return Object.prototype.hasOwnProperty.call(NAMES, det) ? NAMES[det] : `a more complex knot (determinant ${det})`;
   }
 
@@ -193,7 +280,7 @@
     return pair ? removeBigon(pts, crossings, pair[0], pair[1]) : null;
   }
 
-  const api = { removeAt, intersect, findCrossings, events, alternate, findKinks, removeKink, findBigons, removeBigon, det, determinant, describe };
+  const api = { removeAt, intersect, findCrossings, events, alternate, findKinks, removeKink, findBigons, removeBigon, det, determinant, alexander, formatPoly, describe };
   if (typeof module !== "undefined" && module.exports) module.exports = api;
   else root.Knot = api;
 })(this);

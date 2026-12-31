@@ -175,3 +175,40 @@ test("describe names knots by determinant without mislabelling them", () => {
   assert.match(K.describe(15), /determinant 15/);
   assert.match(K.describe("constructor"), /determinant constructor/); // no prototype lookups
 });
+
+test("Alexander polynomial: trefoil, figure-eight, unknot, and mirrors agree", () => {
+  const t = trefoil(), c = alternating(t), f = figureEight(), fc = alternating(f);
+  assert.deepStrictEqual(K.alexander(t, c), [1, -1, 1]);
+  assert.deepStrictEqual(K.alexander(f, fc), [-1, 3, -1]);
+  assert.deepStrictEqual(K.alexander([[0, 0], [1, 0], [0, 1]], []), [1]);
+  c.forEach((x) => { x.overIsFirst = !x.overIsFirst; });
+  assert.deepStrictEqual(K.alexander(t, c), [1, -1, 1]); // mirror image
+  assert.strictEqual(K.formatPoly([1, -1, 1]), "t^2 - t + 1");
+  assert.strictEqual(K.formatPoly([-1, 3, -1]), "-t^2 + 3t - 1");
+  assert.match(K.describe(5, [-1, 3, -1]), /figure-eight/);
+  assert.match(K.describe(5, [1, -1, 1, -1, 1]), /cinquefoil/);
+  assert.match(K.describe(5), /figure-eight or cinquefoil/); // without a polynomial, still the old wording
+});
+
+test("Alexander polynomial is 1 at t=1, matches the determinant at t=-1, and survives kink removal", () => {
+  let seed = 7;
+  const rnd = () => ((seed = (seed * 1103515245 + 12345) % 2147483648) / 2147483648);
+  let checked = 0;
+  for (let n = 0; n < 150; n++) {
+    const pts = Array.from({ length: 9 }, () => [rnd() * 100, rnd() * 100]);
+    const c = K.findCrossings(pts);
+    if (c.length > 8) continue;
+    c.forEach((x) => { x.overIsFirst = rnd() < 0.5; });
+    const p = K.alexander(pts, c), at = (x) => p.reduce((s, co, k) => s + co * x ** k, 0);
+    assert.strictEqual(at(1), 1);
+    assert.strictEqual(Math.abs(at(-1)), K.determinant(c));
+    const kink = K.findKinks(c)[0];
+    if (kink !== undefined) {
+      const r = K.removeKink(pts, c, kink);
+      assert.deepStrictEqual(K.alexander(r.pts, r.crossings), p);
+    }
+    checked++;
+  }
+  assert.ok(checked > 10);
+  assert.strictEqual(K.alexander([[0, 0]], new Array(13).fill({})), null); // too many crossings: skipped
+});

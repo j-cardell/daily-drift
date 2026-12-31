@@ -7,15 +7,15 @@ diagram, and you simplify it with legal moves while real knot invariants judge y
 
 ## Handoff
 
-Day 11 was a naming fix in `describe` (determinant 7 is 5_2 or 7_1; 9 is the stevedore 6_1). The
-determinant still cannot tell 5_2 from 7_1 or figure-eight from cinquefoil, so the Alexander
-polynomial is the natural next step (needs a small polynomial determinant over the coloring/Alexander
-matrix). Alternatively, Reidemeister III detection or inverse moves. The finger level is still cramped
-at the shared corner on screen.
+Day 12 added the Alexander polynomial (`Knot.alexander`, `formatPoly`) and used it to name 4_1, 5_1, 5_2, 7_1.
+Next: use it in the game, e.g. a level goal that checks the polynomial instead of the crossing count, or
+show it in the level readout only after the player solves. Alternatively Reidemeister III or inverse
+moves. The Jones polynomial would separate mirror images (Alexander cannot). The finger level is still
+cramped at the shared corner on screen.
 
 ## Backlog
 
-- Alexander or Jones polynomial, to tell a figure-eight from a cinquefoil.
+- Jones polynomial, to tell a knot from its mirror image.
 - Reidemeister III detection and moves.
 - Inverse moves: add a kink, push a finger across a strand (so players can build as well as clean).
 - Level progress saved per browser.

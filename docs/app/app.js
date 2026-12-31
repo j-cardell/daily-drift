@@ -62,8 +62,8 @@
     const n = crossings.length;
     if (!closed) readout.textContent = pts.length ? `${pts.length} points. Close the loop to analyze it.` : "Draw a loop to begin.";
     else {
-      const k = Knot.findKinks(crossings).length, d = Knot.determinant(crossings);
-      readout.textContent = `${n} crossing${n === 1 ? "" : "s"}${k ? ` (${k} removable kink${k === 1 ? "" : "s"})` : ""}. Determinant ${d}: ${Knot.describe(d)}.`;
+      const k = Knot.findKinks(crossings).length, d = Knot.determinant(crossings), alex = Knot.alexander(pts, crossings);
+      readout.textContent = `${n} crossing${n === 1 ? "" : "s"}${k ? ` (${k} removable kink${k === 1 ? "" : "s"})` : ""}. Determinant ${d}${alex ? `, Alexander ${Knot.formatPoly(alex)}` : ""}: ${Knot.describe(d, alex)}.`;
       const g = Knot.findBigons(crossings).length;
       if (g) readout.textContent += ` ${g} removable bigon${g === 1 ? "" : "s"}.`;
       if (level >= 0) {

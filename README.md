@@ -9,7 +9,9 @@ Draw a closed loop on a canvas. Gordian finds every place the loop crosses itsel
 lets you click a crossing to flip which strand passes over, and tells you what kind of
 knot you made, live. It does this by computing the knot's **determinant** from the
 diagram (a classic invariant: a trefoil is 3, a figure-eight is 5, an unknotted
-loop is 1, and the number doesn't change however you wiggle the knot).
+loop is 1, and the number doesn't change however you wiggle the knot). It also shows the
+**Alexander polynomial** (trefoil t^2 - t + 1, figure-eight -t^2 + 3t - 1), a finer
+invariant that tells a figure-eight from a cinquefoil, which share determinant 5.
 
 - Click to place points, click near the red start dot to close the loop.
 - Click a crossing to flip over and under.
@@ -27,9 +29,9 @@ loop is 1, and the number doesn't change however you wiggle the knot).
 - **Make alternating** sets over/under/over/under along the curve.
 - **Trefoil** and **Figure-eight** load ready-made examples.
 
-The determinant doesn't identify every knot: different knots can share a number, and
-a few non-trivial knots have determinant 1, so "unknot" really means "unknot, or a
-knot that hides as one". Stronger invariants are on the roadmap.
+Neither invariant identifies every knot, so "unknot" really means "unknot, or a knot that
+hides as one" (a nontrivial Alexander polynomial is flagged). The polynomial is skipped above
+12 crossings. Mirror images give the same polynomial; the Jones polynomial would tell them apart.
 
 ## Run it
 
@@ -42,7 +44,7 @@ turned on for `/docs`, it is also served at `/app/`.
 node --test tests/*.test.js
 ```
 
-Needs Node 20 or newer. Tests (24) cover par, choosing a move by crossing, that every level is a solvable unknot, plus crossing detection, kink and bigon removal, the determinants of the
+Needs Node 20 or newer. Tests (26) cover par, choosing a move by crossing, that every level is a solvable unknot, plus crossing detection, kink and bigon removal, the Alexander polynomial (checked at t=1 and t=-1 on random curves), the determinants of the
 trefoil (3), figure-eight (5) and the unknot (1), mirror images, and that changing one
 crossing of a trefoil unties it.
 
