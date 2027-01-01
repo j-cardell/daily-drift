@@ -7,11 +7,11 @@ diagram, and you simplify it with legal moves while real knot invariants judge y
 
 ## Handoff
 
-Day 12 added the Alexander polynomial (`Knot.alexander`, `formatPoly`) and used it to name 4_1, 5_1, 5_2, 7_1.
-Next: use it in the game, e.g. a level goal that checks the polynomial instead of the crossing count, or
-show it in the level readout only after the player solves. Alternatively Reidemeister III or inverse
-moves. The Jones polynomial would separate mirror images (Alexander cannot). The finger level is still
-cramped at the shared corner on screen.
+Day 13 made the solved message name the knot left (`Levels.outcome`). Next: a level whose goal is a
+polynomial rather than a crossing count, e.g. a figure-eight level where the player must keep it, or
+Reidemeister III or inverse moves (add a kink / push a finger). The Jones polynomial would separate mirror
+images. Check the solved message fits on screen in a real browser; the finger level is still cramped at
+the shared corner.
 
 ## Backlog
 

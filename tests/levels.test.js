@@ -86,3 +86,13 @@ test("the finger level adds a bigon on a real knot: 5 crossings, par 1, every bi
   const [a, b] = K.findBigons(lv.crossings).find(([x, y]) => x === 1 && y === 2), r = K.removeBigon(lv.pts, lv.crossings, a, b);
   assert.ok(L.solved(r.crossings, lv.goal));
 });
+
+test("outcome names the knot left after solving: unknot for plain levels, trefoil for knotted ones", () => {
+  const plain = solve(L.build(0)), knotted = solve(L.build(3));
+  const lv0 = L.build(0), lv3 = L.build(3);
+  const end = (lv) => { let { pts, crossings } = lv; for (let g = 0; g < 20 && !L.solved(crossings, lv.goal); g++) { const k = K.findKinks(crossings)[0], r = k !== undefined ? K.removeKink(pts, crossings, k) : null; if (!r) break; ({ pts, crossings } = r); } return L.outcome(pts, crossings); };
+  assert.ok(plain.moves >= 1 && knotted.moves >= 1);
+  assert.match(end(lv0), /unknot/i);
+  assert.match(end(lv3), /Alexander t\^2 - t \+ 1.*trefoil/);
+  assert.strictEqual(L.outcome([], []).includes("undefined"), false);
+});

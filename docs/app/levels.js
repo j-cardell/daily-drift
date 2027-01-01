@@ -80,7 +80,13 @@
     return null;
   }
 
-  const api = { count: LEVELS.length, build, solved, withCurl, withFinger, par };
+  // What the player is left holding once a level is solved, e.g. "Alexander 1: the unknot."
+  function outcome(pts, crossings) {
+    const d = K.determinant(crossings), alex = K.alexander(pts, crossings);
+    return `Alexander ${alex ? K.formatPoly(alex) : "not computed"}: ${K.describe(d, alex)}.`;
+  }
+
+  const api = { count: LEVELS.length, build, solved, outcome, withCurl, withFinger, par };
   if (typeof module !== "undefined" && module.exports) module.exports = api;
   else root.Levels = api;
 })(this);

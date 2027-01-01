@@ -2,6 +2,20 @@
 
 One entry per day, newest first.
 
+## 2027-01-01: Day 13: Name what you kept
+
+When a level is solved, the readout now says what knot is left: "You kept: Alexander t^2 - t + 1: a
+trefoil." on the trefoil levels and "Alexander 1: the unknot, or a knot that hides as one." on the plain ones,
+so the invariant confirms the puzzle result instead of just the crossing count. New pure function
+`Levels.outcome(pts, crossings)` (uses `Knot.alexander`, `formatPoly`, `describe`); `app.js` appends it to
+the solved message.
+
+**Verified:** `node --test tests/*.test.js` passes 27 (1 new: outcome after solving level 1 matches /unknot/,
+level 4 matches the trefoil polynomial, empty input has no "undefined"). `node --check docs/app/app.js` ok;
+ran `outcome` in Node on both cases and saw the strings above. Browser not re-run; message length on screen
+not inspected.
+**Security:** reviewed the change; text only, still set via `textContent`, no network, storage or eval.
+
 ## 2026-12-31: Day 12: Alexander polynomial
 
 The readout now shows the Alexander polynomial next to the determinant, so Gordian can tell a

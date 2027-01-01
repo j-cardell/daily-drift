@@ -68,7 +68,7 @@
       if (g) readout.textContent += ` ${g} removable bigon${g === 1 ? "" : "s"}.`;
       if (level >= 0) {
         const head = `Level ${level + 1}/${Levels.count}, ${Levels.build(level).name}. Moves: ${moves}, par ${par}. `;
-        readout.textContent = head + (Levels.solved(crossings, goal) ? `Solved in ${moves} move${moves === 1 ? "" : "s"}${moves <= par ? ", par!" : "!"} Press Next level.` : readout.textContent);
+        readout.textContent = head + (Levels.solved(crossings, goal) ? `Solved in ${moves} move${moves === 1 ? "" : "s"}${moves <= par ? ", par!" : "!"} You kept: ${Levels.outcome(pts, crossings)} Press Next level.` : readout.textContent);
       }
       document.getElementById("kink").disabled = !k;
       document.getElementById("bigon").disabled = !g;
