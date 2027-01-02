@@ -60,6 +60,7 @@
 
   function update() {
     const n = crossings.length;
+    document.getElementById("restart").disabled = level < 0;
     if (!closed) readout.textContent = pts.length ? `${pts.length} points. Close the loop to analyze it.` : "Draw a loop to begin.";
     else {
       const k = Knot.findKinks(crossings).length, d = Knot.determinant(crossings), alex = Knot.alexander(pts, crossings);
@@ -71,6 +72,7 @@
         readout.textContent = head + (Levels.solved(crossings, goal) ? `Solved in ${moves} move${moves === 1 ? "" : "s"}${moves <= par ? ", par!" : "!"} You kept: ${Levels.outcome(pts, crossings)} Press Next level.` : readout.textContent);
       }
       document.getElementById("kink").disabled = !k;
+      document.getElementById("restart").disabled = level < 0;
       document.getElementById("bigon").disabled = !g;
     }
     draw();
@@ -122,11 +124,13 @@
     const r = pair && Knot.removeBigon(pts, crossings, pair[0], pair[1]);
     if (r) { pts = r.pts; crossings = r.crossings; moves++; update(); }
   });
-  on("level", () => {
-    level = (level + 1) % Levels.count; moves = 0;
+  function startLevel(index) {
+    level = index; moves = 0;
     const lv = Levels.build(level);
     pts = lv.pts; crossings = lv.crossings; closed = true; goal = lv.goal; par = Levels.par(pts, crossings, 2000, goal); update();
-  });
+  }
+  on("level", () => startLevel((level + 1) % Levels.count));
+  on("restart", () => { if (level >= 0) startLevel(level); });
   on("pick", () => {
     pickMode = !pickMode;
     const b = document.getElementById("pick");

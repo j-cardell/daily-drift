@@ -17,7 +17,13 @@
 </head>
 <body>
 <h1>daily-drift</h1>
-<p class="sub">One commit a day, no plan. 13 days so far. <a href="https://github.com/j-cardell/daily-drift">Source</a></p>
+<p class="sub">One commit a day, no plan. 14 days so far. <a href="https://github.com/j-cardell/daily-drift">Source</a></p>
+<article>
+<time datetime="2027-01-02">2027-01-02</time>
+<h2>Day 14: Day 14: Restart level</h2>
+<p>New <strong>Restart level</strong> button (disabled outside level mode): it rebuilds the current level from scratch, so a wrong removal or stray flip no longer means cycling through all six levels. <code>app.js</code> gained <code>startLevel(index)</code>, shared by Next level and Restart.</p>
+<p><strong>Verified:</strong> <code>node --test tests/*.test.js</code> passes 28 (1 new: <code>Levels.build</code> twice gives equal points but separate crossing objects, and flipping one does not affect the other). Headless Chrome (file://): button disabled at start, enabled on level 1; Remove kink read &quot;Moves: 1 ... Solved&quot;; Restart restored the exact original readout (&quot;Moves: 0, par 1&quot;); Clear disabled it again; no console errors. Button layout on narrow screens not inspected. <strong>Security:</strong> reviewed the change; no new input, network, storage or eval.</p>
+</article>
 <article>
 <time datetime="2027-01-01">2027-01-01</time>
 <h2>Day 13: Day 13: Name what you kept</h2>

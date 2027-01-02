@@ -96,3 +96,14 @@ test("outcome names the knot left after solving: unknot for plain levels, trefoi
   assert.match(end(lv3), /Alexander t\^2 - t \+ 1.*trefoil/);
   assert.strictEqual(L.outcome([], []).includes("undefined"), false);
 });
+
+test("building a level twice gives the same fresh diagram (what Restart level relies on)", () => {
+  for (let i = 0; i < L.count; i++) {
+    const a = L.build(i), b = L.build(i);
+    assert.deepEqual(a.pts, b.pts);
+    assert.notEqual(a.crossings, b.crossings); // separate objects, so flips never leak between builds
+    a.crossings[0].overIsFirst = !a.crossings[0].overIsFirst;
+    assert.notEqual(a.crossings[0].overIsFirst, b.crossings[0].overIsFirst);
+    assert.equal(b.crossings.length, L.build(i).crossings.length);
+  }
+});

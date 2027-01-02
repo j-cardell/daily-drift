@@ -2,6 +2,19 @@
 
 One entry per day, newest first.
 
+## 2027-01-02: Day 14: Restart level
+
+New **Restart level** button (disabled outside level mode): it rebuilds the current level from scratch, so a
+wrong removal or stray flip no longer means cycling through all six levels. `app.js` gained `startLevel(index)`,
+shared by Next level and Restart.
+
+**Verified:** `node --test tests/*.test.js` passes 28 (1 new: `Levels.build` twice gives equal points but
+separate crossing objects, and flipping one does not affect the other). Headless Chrome (file://): button
+disabled at start, enabled on level 1; Remove kink read "Moves: 1 ... Solved"; Restart restored the exact
+original readout ("Moves: 0, par 1"); Clear disabled it again; no console errors. Button layout on narrow
+screens not inspected.
+**Security:** reviewed the change; no new input, network, storage or eval.
+
 ## 2027-01-01: Day 13: Name what you kept
 
 When a level is solved, the readout now says what knot is left: "You kept: Alexander t^2 - t + 1: a

@@ -26,6 +26,7 @@ invariant that tells a figure-eight from a cinquefoil, which share determinant 5
   kink and bigon removals; the readout counts your moves against the level's **par** (the
   fewest removals possible, found by search) and says when it is solved, naming the knot you are left holding (its Alexander polynomial and type). Order can matter:
   on level 3 the first-listed removals take 3 moves, but shift-clicking the right one takes 2.
+- **Restart level** puts the current level back to its starting tangle and zeroes the move count (handy after a wrong removal).
 - **Make alternating** sets over/under/over/under along the curve.
 - **Trefoil** and **Figure-eight** load ready-made examples.
 
@@ -44,7 +45,7 @@ turned on for `/docs`, it is also served at `/app/`.
 node --test tests/*.test.js
 ```
 
-Needs Node 20 or newer. Tests (27) cover par, choosing a move by crossing, that every level is a solvable unknot, plus crossing detection, kink and bigon removal, the Alexander polynomial (checked at t=1 and t=-1 on random curves), the determinants of the
+Needs Node 20 or newer. Tests (28) cover par, choosing a move by crossing, that every level is a solvable unknot, that rebuilding a level gives a fresh copy (for Restart level), plus crossing detection, kink and bigon removal, the Alexander polynomial (checked at t=1 and t=-1 on random curves), the determinants of the
 trefoil (3), figure-eight (5) and the unknot (1), mirror images, and that changing one
 crossing of a trefoil unties it.
 
